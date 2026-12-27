@@ -1,0 +1,1458 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Renesha Sagar | Portfolio</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="folksite-card.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
+    <script type="importmap">
+        {
+          "imports": {
+            "three": "https://cdn.skypack.dev/three@0.136.0"
+          }
+        }
+    </script>
+    <style>
+        /* Modern spacing and button alignment tweaks to resolve clutter */
+        .section {
+            padding: 3rem 2rem;
+            margin-bottom: 1rem;
+        }
+
+        /* Light Mode color overrides for absolute readability */
+        .about-text {
+            margin-top: 0;
+            line-height: 1.8;
+            color: #d4d4d4;
+        }
+        .light-mode .about-text {
+            color: #171717 !important;
+        }
+
+        .cert-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            min-height: 250px;
+            padding: 0.9rem !important;
+        }
+
+        .cert-card-body {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .cert-card .btn-project {
+            margin-top: auto;
+            align-self: flex-start;
+            width: fit-content;
+        }
+
+        /* Project & Featured Card button leveling optimization */
+        #project-grid,
+        #featured-grid {
+            row-gap: 2.2rem !important;
+            column-gap: 1.5rem !important;
+            margin-top: 1.5rem;
+        }
+
+        .project-card {
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            height: 100%;
+            min-height: 270px;
+            padding: 0.9rem !important;
+            border: 1px solid #262626;
+        }
+
+        .project-card-body {
+            flex-grow: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .project-card h3 {
+            font-size: 1.02rem !important;
+            margin-bottom: 0.5rem;
+        }
+
+        .project-card p {
+            font-size: 0.84rem !important;
+            line-height: 1.45 !important;
+            margin-bottom: 0.6rem !important;
+            color: #a3a3a3;
+        }
+
+        .light-mode .project-card p {
+            color: #404040;
+        }
+
+        .project-card .project-tech {
+            margin-top: 5px;
+            margin-bottom: 8px;
+        }
+
+        .project-card .project-tech span {
+            font-size: 0.72rem !important;
+            padding: 3px 8px !important;
+            margin-right: 5px !important;
+            margin-bottom: 5px !important;
+        }
+
+        .project-card .btn-project {
+            margin-top: auto;
+            align-self: flex-start;
+            width: fit-content;
+            font-size: 0.8rem !important;
+            padding: 0.4rem 0.8rem !important;
+        }
+
+        .btn-group-bottom {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: auto;
+            padding-top: 8px;
+        }
+
+        .btn-group-bottom .btn-project {
+            margin: 0 !important;
+            padding: 0.4rem 0.75rem !important;
+            font-size: 0.78rem !important;
+        }
+
+        /* Extension Analytics Highlight Box (Monochrome) */
+        .analytics-pill-box {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid #3a3a3a;
+            border-radius: 8px;
+            padding: 8px 10px;
+            margin: 6px 0 10px;
+            font-size: 0.8rem;
+            color: #e5e5e5;
+            line-height: 1.45;
+        }
+        .analytics-pill-box strong {
+            color: #ffffff;
+        }
+        .light-mode .analytics-pill-box {
+            background: #f5f5f5;
+            border-color: #d4d4d4;
+            color: #171717;
+        }
+        .light-mode .analytics-pill-box strong {
+            color: #0a0a0a;
+        }
+
+        /* Space-saving grid specifically for Tier 1 Certifications */
+        .tier-1-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)) !important;
+            gap: 0.8rem !important;
+            margin-bottom: 2rem;
+        }
+
+        .tier-1-grid .cert-card {
+            min-height: 240px;
+            padding: 0.8rem !important;
+        }
+
+        .tier-1-grid h3 {
+            font-size: 0.95rem !important;
+        }
+
+        .tier-1-grid p {
+            font-size: 0.82rem !important;
+            line-height: 1.4 !important;
+        }
+
+        /* Interactive tabbed controllers for certifications (Monochrome) */
+        .cert-tabs {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin-bottom: 2rem;
+        }
+
+        .cert-tab-btn {
+            background: #141414;
+            color: #d4d4d4;
+            border: 1px solid #2e2e2e;
+            padding: 0.6rem 1.4rem;
+            border-radius: 25px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cert-tab-btn i {
+            font-size: 0.9rem;
+        }
+
+        .cert-tab-btn.active, .cert-tab-btn:hover {
+            background: #ffffff;
+            color: #050505;
+            border-color: #ffffff;
+            box-shadow: 0 4px 12px rgba(255, 255, 255, 0.14);
+            transform: translateY(-2px);
+        }
+
+        .light-mode .cert-tab-btn {
+            background: #ffffff;
+            color: #404040;
+            border-color: #d4d4d4;
+        }
+
+        .light-mode .cert-tab-btn.active,
+        .light-mode .cert-tab-btn:hover {
+            background: #0a0a0a;
+            color: #ffffff;
+            border-color: #0a0a0a;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+        }
+
+        /* Internship section text */
+        .internship-text {
+            margin-top: 12px;
+            border-top: 1px solid #262626;
+            padding-top: 12px;
+            line-height: 1.6;
+        }
+        .light-mode .internship-text {
+            border-top: 1px solid #e5e5e5;
+        }
+
+        /* Monochrome SNOWFLAKE Spotlight Banner inside Motherson Experience Card */
+        .snowflake-banner {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+            margin: 0.9rem 0 1rem;
+            padding: 1rem 1.3rem;
+            background: linear-gradient(135deg, #1a1a1a, #0b0b0b);
+            border: 1.5px solid #e5e5e5;
+            border-radius: 10px;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+        }
+        .snowflake-banner-title {
+            font-size: clamp(1.35rem, 2.5vw, 1.9rem);
+            font-weight: 800;
+            letter-spacing: 0.06em;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .snowflake-banner-title i {
+            color: #29b5e8;
+        }
+        .snowflake-banner-kicker {
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 0.16em;
+            text-transform: uppercase;
+            color: #a3a3a3;
+        }
+        .light-mode .snowflake-banner {
+            background: linear-gradient(135deg, #141414, #050505);
+            border-color: #0a0a0a;
+        }
+
+        /* Enterprise flow block styling (Monochrome) */
+        .enterprise-flow {
+            margin: 1.2rem 0;
+            padding: 12px;
+            background: #141414;
+            border: 1px solid #2e2e2e;
+            border-radius: 8px;
+            font-size: 0.85rem;
+            line-height: 1.5;
+            color: #d4d4d4;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            font-family: inherit;
+        }
+        .enterprise-flow i {
+            color: #ffffff;
+            font-size: 0.8rem;
+        }
+        .enterprise-flow .flow-highlight {
+            color: #ffffff;
+            font-weight: bold;
+        }
+        .light-mode .enterprise-flow {
+            background: #f5f5f5;
+            border-color: #d4d4d4;
+            color: #262626;
+        }
+        .light-mode .enterprise-flow i,
+        .light-mode .enterprise-flow .flow-highlight {
+            color: #0a0a0a;
+        }
+
+        /* Status pill for upcoming paper links (Monochrome) */
+        .status-badge {
+            display: inline-block;
+            font-size: 0.76rem;
+            font-weight: 600;
+            color: #e5e5e5;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px dashed #737373;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        .light-mode .status-badge {
+            color: #171717;
+            background: #f5f5f5;
+            border-color: #737373;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <h2 class="logo">RS</h2>
+            <ul class="nav-links">
+                <li><a href="#about">About</a></li>
+                <li><a href="#projects">Projects</a></li>
+                <li><a href="#research">Research</a></li>
+                <li><a href="#experience">Experience</a></li>
+                <li><a href="#featured">Featured</a></li>
+                <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#skills">Skills</a></li>
+                <li><a href="#contact">Contact</a></li>
+                <li><a href="RENESHA_RESUME.pdf" target="_blank" rel="noopener" class="nav-resume-link">Resume</a></li>
+            </ul>
+            <button id="theme-toggle" class="theme-toggle-btn" role="switch" aria-checked="true" aria-label="Toggle dark and light theme">
+                <span class="toggle-track">
+                    <span class="toggle-label">DARK</span>
+                    <span class="toggle-knob"></span>
+                </span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- 1. Hero Section (Centered Minimal Monochrome + Centered Original 3D Glass Keycap) -->
+    <section class="hero">
+        <canvas id="hero-circuit-canvas" aria-hidden="true"></canvas>
+        <div class="hero-shell">
+            <div class="hero-content">
+                <h1>Renesha Sagar</h1>
+                <p class="hero-lead">Passionate about Agentic AI, Knowledge Engineering, Enterprise Data (Snowflake), IoT &amp; Full-Stack Systems.</p>
+                <p class="hero-tagline-quote"><span class="highlight">Engineer by degree. Inventor by instinct. Builder by choice.</span> From ‘What If?’ to ‘What’s Next?’ - redefining the game.</p>
+            </div>
+            <div id="hero-key-anchor" class="hero-key-anchor">
+                <div id="hero-switch-stage" class="hero-switch-stage" aria-label="Explodable 3D Mechanical Keycap"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Fixed floating BerylCap keycap that sweeps left/right on scroll (Vanshika-style) -->
+    <div id="beryl-cap-floating" class="beryl-cap-floating" aria-label="Interactive 3D Glass Keycap"></div>
+
+    <div id="sphere-wrapper">
+        <div id="sphere-container"></div>
+    </div>
+
+    <!-- 2. About Section -->
+    <section id="about" class="section">
+        <h2>About Me</h2>
+        <div class="about-showcase-row">
+            <div class="about-text-col">
+                <p class="about-text">
+                    I'm an Electronics and Computer Engineering student at Jaypee Institute of Information Technology, passionate about building intelligent technology that solves real-world problems. My work lies at the intersection of Agentic AI, Machine Learning, Knowledge Engineering, and Full-Stack Development. From architecting multi-agent systems and enterprise AI solutions to developing autonomous products and intelligent applications, I enjoy turning unconventional ideas into impactful, scalable solutions. With industry experience, hackathon wins, research exposure, and a strong product-building mindset, I'm constantly exploring what's possible when creativity meets engineering, I love travelling and gaining new experiences and enjoy dancing and socialising as well.
+                </p>
+            </div>
+            <div class="about-media-pair">
+                <img src="profile-clean.jpg" alt="Renesha Sagar" class="about-photo-frame">
+
+                <!-- Cute Tilted Folksite-Style Live Mobile Next to Photo (Extreme Right) -->
+                <div class="fs-mini-stage" id="fs-mini-stage">
+                    <div class="fs-phone-bezel" id="fs-phone-bezel">
+                        <div class="fs-phone-notch"></div>
+                        <div class="fs-screen-viewport">
+                            <div class="fs-scale-spacer" id="fs-scale-spacer">
+                                <div class="fs-mobile-shell" id="fs-mobile-shell">
+                                        <!-- Top Bar -->
+                                        <div class="fs-topbar">
+                                            <div class="fs-live-pill">
+                                                <span id="fs-pulse-dot" class="fs-pulse-dot is-syncing"></span>
+                                                <span id="fs-live-text">SYNCING LIVE...</span>
+                                            </div>
+                                            <div class="fs-topbar-actions">
+                                                <button type="button" id="fs-refresh-btn" class="fs-circle-btn" title="Refresh GitHub &amp; LeetCode stats" aria-label="Refresh live stats">
+                                                    <i class="fas fa-sync-alt"></i>
+                                                </button>
+                                                <button type="button" id="fs-share-btn" class="fs-circle-btn" title="Share portfolio" aria-label="Share portfolio">
+                                                    <i class="fas fa-share-alt"></i>
+                                                </button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Profile Header -->
+                                        <div class="fs-profile">
+                                            <div class="fs-profile-top">
+                                                <div class="fs-avatar-wrap">
+                                                    <div class="fs-avatar-offset"></div>
+                                                    <img src="profile-clean.jpg" alt="Renesha Sagar" class="fs-avatar-img">
+                                                </div>
+                                                <div class="fs-identity">
+                                                    <h3>Renesha Sagar</h3>
+                                                    <div class="fs-handle">@reneshasagar</div>
+                                                    <span class="fs-status-chip"><i class="fas fa-bolt"></i> Open to AI &amp; Full-Stack Roles</span>
+                                                </div>
+                                            </div>
+
+                                            <p class="fs-bio">ECE + CS Builder · Agentic AI, Snowflake Semantic Layer &amp; Full-Stack Systems · JIIT Noida</p>
+
+                                            <div class="fs-summary-pills">
+                                                <span class="fs-summary-pill">EchoSphere Runner-Up</span>
+                                                <span class="fs-summary-pill">IITB Showcase</span>
+                                                <span class="fs-summary-pill">Patent Filed</span>
+                                                <span class="fs-summary-pill">3.1K+ Ext. Users</span>
+                                            </div>
+
+                                            <div class="fs-contact-row">
+                                                <a href="mailto:reneshasagar@gmail.com" class="fs-pill-btn"><i class="far fa-envelope"></i> Email</a>
+                                                <a href="tel:+919810556215" class="fs-pill-btn"><i class="fas fa-phone-alt"></i> Call</a>
+                                                <button type="button" id="fs-save-vcard" class="fs-pill-btn"><i class="far fa-address-card"></i> Save contact</button>
+                                            </div>
+                                        </div>
+
+                                        <!-- Dynamic Cards Stack -->
+                                        <div class="fs-stack">
+                                            <!-- 1. HERO WIDGET: GitHub Streak & Contributions -->
+                                            <article class="fs-gh-card fs-anim-card" style="--fs-delay: 0.08s;" aria-label="GitHub Live Streak and Contributions">
+                                                <div class="fs-widget-head">
+                                                    <div class="fs-widget-brand">
+                                                        <span class="fs-widget-brand-icon fs-gh-icon"><i class="fab fa-github"></i></span>
+                                                        <div class="fs-widget-title-wrap">
+                                                            <span class="fs-widget-name">GitHub Streak &amp; Activity</span>
+                                                            <a href="https://github.com/ReneshaSagar" target="_blank" rel="noopener" class="fs-widget-handle">@ReneshaSagar ↗</a>
+                                                        </div>
+                                                    </div>
+                                                    <button type="button" class="fs-dots-btn" data-fs-menu="GitHub (@ReneshaSagar)" data-fs-url="https://github.com/ReneshaSagar" aria-label="Options for GitHub">
+                                                        <i class="fas fa-ellipsis-h"></i>
+                                                    </button>
+                                                </div>
+
+                                                <!-- Emphasized Live Streak Hero Banner -->
+                                                <div class="fs-gh-streak-hero">
+                                                    <div class="fs-streak-left">
+                                                        <div class="fs-flame-badge"><i class="fas fa-fire"></i></div>
+                                                        <div>
+                                                            <div class="fs-streak-num-row">
+                                                                <span id="fs-gh-cur-streak" class="fs-streak-big"><span class="fs-skeleton"></span></span>
+                                                                <span class="fs-streak-unit">day streak</span>
+                                                            </div>
+                                                            <div class="fs-streak-sub">
+                                                                Active <strong id="fs-gh-active-days">--</strong> days in past yr
+                                                            </div>
+                                                        </div>
+                                                    </div>
+                                                    <div class="fs-streak-right">
+                                                        <span id="fs-gh-today-pill" class="fs-today-pill">Checking...</span>
+                                                        <span class="fs-longest-chip">Best: <strong id="fs-gh-longest-streak">--</strong></span>
+                                                    </div>
+                                                </div>
+
+                                                <!-- Contributions Count + Interactive Heatmap -->
+                                                <div class="fs-gh-body">
+                                                    <div>
+                                                        <div id="fs-gh-total-contrib" class="fs-gh-total-num"><span class="fs-skeleton"></span></div>
+                                                        <div class="fs-gh-total-label">contributions · 1 yr</div>
+                                                        <div class="fs-gh-week-mini"><i class="fas fa-chart-line"></i> <span id="fs-gh-week-count">--</span> last 7d</div>
+                                                    </div>
+                                                    <div class="fs-heatmap-wrap">
+                                                        <div id="fs-gh-heatmap" class="fs-heatmap-grid" aria-label="GitHub Contribution Heatmap"></div>
+                                                        <div id="fs-gh-heatmap-tip" class="fs-heatmap-tooltip">Hover a cell for date &amp; count</div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="fs-gh-footer">
+                                                    <span class="fs-gh-footer-item"><i class="fas fa-book"></i> <strong id="fs-gh-repos">--</strong> repos</span>
+                                                    <span class="fs-gh-footer-item"><i class="fas fa-users"></i> <strong id="fs-gh-followers">--</strong> <span id="fs-gh-followers-label">followers</span></span>
+                                                    <span class="fs-gh-footer-item"><i class="fas fa-code-branch"></i> <a id="fs-gh-latest-repo" href="https://github.com/ReneshaSagar" target="_blank" rel="noopener" class="fs-gh-latest-repo">Latest repo</a></span>
+                                                </div>
+                                            </article>
+
+                                            <!-- 2. LeetCode Live Stats Widget -->
+                                            <article class="fs-lc-card fs-anim-card" style="--fs-delay: 0.16s;" aria-label="LeetCode Live Stats">
+                                                <div class="fs-widget-head">
+                                                    <div class="fs-widget-brand">
+                                                        <span class="fs-widget-brand-icon fs-lc-icon"><i class="fas fa-code"></i></span>
+                                                        <div class="fs-widget-title-wrap">
+                                                            <span class="fs-widget-name">LeetCode</span>
+                                                            <a href="https://leetcode.com/u/Renesha_Sagar/" target="_blank" rel="noopener" class="fs-widget-handle">@Renesha_Sagar ↗</a>
+                                                        </div>
+                                                    </div>
+                                                    <button type="button" class="fs-dots-btn" data-fs-menu="LeetCode (@Renesha_Sagar)" data-fs-url="https://leetcode.com/u/Renesha_Sagar/" aria-label="Options for LeetCode">
+                                                        <i class="fas fa-ellipsis-h"></i>
+                                                    </button>
+                                                </div>
+
+                                                <div class="fs-lc-summary">
+                                                    <div class="fs-lc-solved"><span id="fs-lc-solved"><span class="fs-skeleton"></span></span><span>solved</span></div>
+                                                    <div class="fs-lc-rank">Global rank <strong id="fs-lc-rank">--</strong></div>
+                                                </div>
+
+                                                <div class="fs-lc-diff-grid">
+                                                    <div class="fs-lc-diff-box fs-diff-easy">
+                                                        <div class="fs-lc-diff-label">Easy</div>
+                                                        <div id="fs-lc-easy" class="fs-lc-diff-val">--</div>
+                                                        <div class="fs-lc-diff-bar"><div id="fs-lc-easy-bar" class="fs-lc-diff-fill"></div></div>
+                                                    </div>
+                                                    <div class="fs-lc-diff-box fs-diff-med">
+                                                        <div class="fs-lc-diff-label">Medium</div>
+                                                        <div id="fs-lc-med" class="fs-lc-diff-val">--</div>
+                                                        <div class="fs-lc-diff-bar"><div id="fs-lc-med-bar" class="fs-lc-diff-fill"></div></div>
+                                                    </div>
+                                                    <div class="fs-lc-diff-box fs-diff-hard">
+                                                        <div class="fs-lc-diff-label">Hard</div>
+                                                        <div id="fs-lc-hard" class="fs-lc-diff-val">--</div>
+                                                        <div class="fs-lc-diff-bar"><div id="fs-lc-hard-bar" class="fs-lc-diff-fill"></div></div>
+                                                    </div>
+                                                </div>
+
+                                                <div class="fs-lc-streak-bar">
+                                                    <span><i class="fas fa-fire" style="color:#ffb438;"></i> Best streak</span>
+                                                    <strong id="fs-lc-best-streak">--</strong>
+                                                </div>
+
+                                                <div class="fs-lc-footer">
+                                                    <span><strong id="fs-lc-subs-yr">--</strong> submissions</span>
+                                                    <span><strong id="fs-lc-active-yr">--</strong> active days</span>
+                                                    <span>Past year</span>
+                                                </div>
+
+                                                <div id="fs-lc-recent-wrap" class="fs-lc-recent" style="display: none;">
+                                                    <span><i class="fas fa-check-circle" style="color:#52e1c6;"></i> Recent: <span id="fs-lc-recent-title" class="fs-lc-recent-title"></span></span>
+                                                    <span id="fs-lc-recent-lang" style="opacity:0.75;"></span>
+                                                </div>
+                                            </article>
+
+                                            <!-- 3. Folksite-Style Quick Summary Cards -->
+                                            <a href="https://chromewebstore.google.com/detail/youtube-super-mode-%F0%9F%9A%80/nahancjbbjkjilfghcpjnbopbgnhodaa" target="_blank" rel="noopener" class="fs-link-card fs-anim-card fs-bounce" style="--fs-delay: 0.24s;">
+                                                <div class="fs-link-left">
+                                                    <span class="fs-link-badge fs-badge-mint"><i class="fas fa-play-circle"></i></span>
+                                                    <div class="fs-link-text">
+                                                        <div class="fs-link-title">YouTube Super Mode Extension</div>
+                                                        <div class="fs-link-sub">1.65K+ Chrome Web Store Installs</div>
+                                                    </div>
+                                                </div>
+                                                <span class="fs-arrow-circle fs-arrow-mint">↗</span>
+                                            </a>
+
+                                            <a href="https://chromewebstore.google.com/detail/tomato-smasher-stress-bus/bocdplakapeancdbodickffegkkipjda" target="_blank" rel="noopener" class="fs-link-card fs-anim-card" style="--fs-delay: 0.30s;">
+                                                <div class="fs-link-left">
+                                                    <span class="fs-link-badge fs-badge-coral"><i class="fas fa-gamepad"></i></span>
+                                                    <div class="fs-link-text">
+                                                        <div class="fs-link-title">Tomato Smasher – Stress Buster</div>
+                                                        <div class="fs-link-sub">1.49K+ Chrome Web Store Installs</div>
+                                                    </div>
+                                                </div>
+                                                <span class="fs-arrow-circle fs-arrow-coral">↗</span>
+                                            </a>
+
+                                            <a href="RENESHA_RESUME.pdf" target="_blank" rel="noopener" class="fs-link-card fs-anim-card" style="--fs-delay: 0.36s;">
+                                                <div class="fs-link-left">
+                                                    <span class="fs-link-badge fs-badge-indigo"><i class="far fa-file-pdf"></i></span>
+                                                    <div class="fs-link-text">
+                                                        <div class="fs-link-title">Resume (PDF)</div>
+                                                        <div class="fs-link-sub">Motherson AI/ML · EchoSphere · JIIT</div>
+                                                    </div>
+                                                </div>
+                                                <span class="fs-arrow-circle fs-arrow-amber">↗</span>
+                                            </a>
+
+                                            <div class="fs-link-card fs-anim-card" style="--fs-delay: 0.42s;">
+                                                <a href="https://www.linkedin.com/in/reneshasagar/" target="_blank" rel="noopener" class="fs-link-left" style="text-decoration:none; flex:1;">
+                                                    <span class="fs-link-badge fs-badge-sky"><i class="fab fa-linkedin-in"></i></span>
+                                                    <div class="fs-link-text">
+                                                        <div class="fs-link-title">LinkedIn</div>
+                                                        <div class="fs-link-sub">@reneshasagar</div>
+                                                    </div>
+                                                </a>
+                                                <div class="fs-link-actions">
+                                                    <a href="https://www.linkedin.com/in/reneshasagar/" target="_blank" rel="noopener" class="fs-connect-tag" style="text-decoration:none;">Connect</a>
+                                                    <button type="button" class="fs-dots-btn fs-dots-dark" data-fs-menu="LinkedIn (@reneshasagar)" data-fs-url="https://www.linkedin.com/in/reneshasagar/" aria-label="Options for LinkedIn">
+                                                        <i class="fas fa-ellipsis-h"></i>
+                                                    </button>
+                                                </div>
+                                            </div>
+                                        </div>
+
+                                    <div class="fs-mobile-footer">
+                                        <span id="fs-sync-timestamp" class="fs-sync-note">Connecting to GitHub &amp; LeetCode...</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="cards">
+            <div class="card" style="grid-column: 1 / -1;">
+                <h3>Education</h3>
+                <p>Jaypee Institute of Information Technology, Noida — B.Tech (Electronics and Computer) | 2024–2028</p>
+                <p class="internship-text">
+                    <strong>Interned at (3rd June – 3rd August 2026):</strong> MOTHERSON TECHNOLOGIES SERVICES LIMITED (AI-ML), working on <strong>Snowflake</strong>, Data and AI (Enterprise AI), semantics and knowledge graph, semantic layer creation, and context engineering.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects" class="section">
+        <div class="projects-header-row">
+            <h2>Projects</h2>
+            <button type="button" id="toggle-projects-view" class="btn btn-secondary btn-project" style="margin:0;">
+                <i class="fas fa-th-large"></i> Explore Projects in a Row
+            </button>
+        </div>
+        <div id="projects-whirl-wrap">
+            <div id="projects-whirl-stage" class="whirl-stage-wrap" aria-label="3D Spinning Projects Carousel"></div>
+            <p class="whirl-hint">Click any project to expand details or view in a row</p>
+        </div>
+        <div class="cards" id="project-grid" style="display:none;">
+            <!-- 1. Synthetic Audience Simulator -->
+            <div class="card project-card" data-category="ai">
+                <div class="project-card-body">
+                    <h3><i class="fas fa-users"></i> 1. Synthetic Audience Simulator</h3>
+                    <p class="project-subtitle">Multi-Agent AI Idea Validation Platform • TypeScript / Full Stack</p>
+                    <p>Eliminates the startup "Build Trap" by dissecting raw product ideas and dynamically spawning 15–20 hyper-realistic AI personas in a parallel simulation room. Personas debate and return excitement scores (1–10), raw reactions, edge-case objections, and executive pivot recommendations in under 60 seconds.</p>
+                    <div class="project-tech">
+                        <span>Multi-Agent LLM</span>
+                        <span>TypeScript</span>
+                        <span>Idea Validation</span>
+                    </div>
+                </div>
+                <div class="btn-group-bottom">
+                    <a href="https://github.com/ReneshaSagar/syn-2" target="_blank" class="btn btn-primary btn-project">Frontend Repo</a>
+                    <a href="https://github.com/ReneshaSagar/backend-synthetic" target="_blank" class="btn btn-secondary btn-project">Backend Repo</a>
+                </div>
+            </div>
+
+            <!-- 2. OmniPanel AI (EchoSphere) -->
+            <div class="card project-card" data-category="ai">
+                <div class="project-card-body">
+                    <h3><i class="fas fa-microphone-alt"></i> 2. OmniPanel AI (EchoSphere)</h3>
+                    <p class="project-subtitle">1st Runner-Up Agora Hackathon • Autonomous AI Hiring Platform</p>
+                    <p>Dynamic multi-agent AI interview panel (Priya &amp; Arjun) conducting structured, real-time voice interviews over a single Agora WebRTC channel with Gemini 2.0 Multimodal Live (&lt;500ms latency), MediaPipe facial analysis, parallel GitHub/LinkedIn enrichment, and 3-round evidence scorecards.</p>
+                    <div class="project-tech">
+                        <span>Next.js 16</span>
+                        <span>Agora WebRTC</span>
+                        <span>Gemini 2.0 Live</span>
+                    </div>
+                </div>
+                <div class="btn-group-bottom">
+                    <a href="https://github.com/ReneshaSagar/ECHOSPHERE" target="_blank" class="btn btn-primary btn-project">View on GitHub</a>
+                    <a href="https://youtu.be/ijpb1Tmlj2w" target="_blank" class="btn btn-secondary btn-project">Live Demo</a>
+                </div>
+            </div>
+
+            <!-- 3. YouTube Super Mode - Chrome Extension + Analytics -->
+            <div class="card project-card" data-category="web">
+                <div class="project-card-body">
+                    <h3><i class="fas fa-play-circle"></i> 3. YouTube Super Mode - Chrome Extension</h3>
+                    <p class="project-subtitle">Chrome Web Store Extension Utility • Created Mar 26, 2026</p>
+                    <p>Google Chrome extension built for customising YouTube UI themes, locking 5x playback speed controls, and embedding digital note-taking blocks—all completely for free.</p>
+                    <div class="analytics-pill-box">
+                        <strong>1.65K+ Installs &amp; counting</strong><br>
+                        Install : Uninstall = <strong>1.72%</strong> <em>(past months analytics since Mar 26, 2026 launch)</em>
+                    </div>
+                    <div class="project-tech">
+                        <span>Chrome API</span>
+                        <span>JavaScript</span>
+                        <span>1.65K+ Installs</span>
+                    </div>
+                </div>
+                <div class="btn-group-bottom">
+                    <a href="https://chromewebstore.google.com/detail/youtube-super-mode-%F0%9F%9A%80/nahancjbbjkjilfghcpjnbopbgnhodaa" target="_blank" class="btn btn-primary btn-project">View Extension</a>
+                    <a href="#" class="btn btn-secondary btn-project card-link" data-cert-target="analytics_yt">View Analytics</a>
+                </div>
+            </div>
+
+            <!-- 4. Tomato Smasher Stress Buster - Chrome Extension + Analytics -->
+            <div class="card project-card" data-category="web">
+                <div class="project-card-body">
+                    <h3><i class="fas fa-gamepad"></i> 4. Tomato Smasher Stress Buster</h3>
+                    <p class="project-subtitle">Chrome Web Store Extension Game • Created Jun 15, 2026</p>
+                    <p>Interactive Google Chrome extension designed as a fun micro-break stress buster—smash annoying websites and ads with flying tomatoes and satisfying sound effects directly on any webpage.</p>
+                    <div class="analytics-pill-box">
+                        <strong>1.49K+ Installs &amp; counting</strong><br>
+                        Install : Uninstall = <strong>3.17%</strong> <em>(past months analytics since Jun 15, 2026 launch)</em>
+                    </div>
+                    <div class="project-tech">
+                        <span>Chrome API</span>
+                        <span>JavaScript</span>
+                        <span>1.49K+ Installs</span>
+                    </div>
+                </div>
+                <div class="btn-group-bottom">
+                    <a href="https://chromewebstore.google.com/detail/tomato-smasher-stress-bus/bocdplakapeancdbodickffegkkipjda" target="_blank" class="btn btn-primary btn-project">View Extension</a>
+                    <a href="#" class="btn btn-secondary btn-project card-link" data-cert-target="analytics_tomato">View Analytics</a>
+                </div>
+            </div>
+
+            <!-- 5. MarketMind AI -->
+            <div class="card project-card" data-category="ai">
+                <div class="project-card-body">
+                    <h3><i class="fas fa-chart-area"></i> 5. MarketMind AI</h3>
+                    <p class="project-subtitle">IIT Bombay PPT Showcase • FastAPI, Agentic RAG, FinTech</p>
+                    <p>Evidence-first Autonomous Market Intelligence &amp; Decision Engine covering NSE/BSE (Zerodha Kite Connect) &amp; NASDAQ/NYSE (Finnhub), combining Agentic RAG, quantitative indicators (RSI, MACD, ADX), walk-forward simulations, a Devil's Advocate &amp; Risk Panel, and human-in-the-loop trade staging.</p>
+                    <div class="project-tech">
+                        <span>Python / FastAPI</span>
+                        <span>Agentic RAG</span>
+                        <span>Quantitative AI</span>
+                    </div>
+                </div>
+                <div class="btn-group-bottom">
+                    <a href="https://github.com/ReneshaSagar/MARKETMIND-AI-" target="_blank" class="btn btn-primary btn-project">Backend Repo</a>
+                    <a href="https://github.com/ReneshaSagar/frontend_Marketmind_AI" target="_blank" class="btn btn-secondary btn-project">Frontend Repo</a>
+                    <a href="https://marketmind-ai-ll5m.onrender.com/" target="_blank" class="btn btn-secondary btn-project">Live App</a>
+                </div>
+            </div>
+
+            <!-- 6. JAI 2026 Website -->
+            <div class="card project-card" data-category="web">
+                <div class="project-card-body">
+                    <h3><i class="fas fa-globe-asia"></i> 6. JAI 2026 International Summit Website</h3>
+                    <p class="project-subtitle">Designed for JIIT Sector-128 • Jaypee Agentic AI Summit</p>
+                    <p>Official web platform built for the Jaypee Agentic AI International Summit (Oct 30–31, 2026, supported by RIDE), showcasing 4 Agentic AI tracks, global tech talks, team &amp; faculty committees, and the ₹15L hackathon &amp; ₹1Cr pre-seed funding pool.</p>
+                    <div class="project-tech">
+                        <span>React / Tailwind</span>
+                        <span>JIIT Noida</span>
+                        <span>Event Platform</span>
+                    </div>
+                </div>
+                <a href="https://www.jiityouthclub128.in/" target="_blank" class="btn btn-primary btn-project">Visit Website</a>
+            </div>
+
+            <!-- 7. OS Simulator -->
+            <div class="card project-card" data-category="systems">
+                <div class="project-card-body">
+                    <h3><i class="fas fa-microchip"></i> 7. OS Simulator</h3>
+                    <p class="project-subtitle">Operating Systems &amp; Architecture Visualization</p>
+                    <p>Interactive Operating Systems simulator modeling core OS kernel concepts, process scheduling, and resource management behaviors in an intuitive educational interface.</p>
+                    <div class="project-tech">
+                        <span>Operating Systems</span>
+                        <span>Scheduling</span>
+                        <span>Simulation</span>
+                    </div>
+                </div>
+                <a href="https://github.com/ReneshaSagar/OS-SIMULATOR-" target="_blank" class="btn btn-primary btn-project">View on GitHub</a>
+            </div>
+
+            <!-- 8. Recyc-W -->
+            <div class="card project-card" data-category="ai">
+                <div class="project-card-body">
+                    <h3><i class="fas fa-recycle"></i> 8. Recyc-W (Smart Segregation)</h3>
+                    <p class="project-subtitle">Patent Filed &amp; Research Paper Applied • ML &amp; IoT Automation</p>
+                    <p>AI-integrated autonomous waste segregation system using computer vision and robotic handling (90%+ accuracy), confidence-adaptive sensor fusion, automated compression &amp; self-sealing mechanisms, and solar-assisted IoT route optimization.</p>
+                    <div class="project-tech">
+                        <span>Patent Filed</span>
+                        <span>Research Paper Applied</span>
+                        <span>Computer Vision</span>
+                        <span>IoT</span>
+                    </div>
+                </div>
+                <a href="AI-Enabled%20Circular%20Smart%20Waste%20Segregation%20and%20Management%20(RECYC-W)%20(1).pdf" target="_blank" class="btn btn-primary btn-project">View Documentation</a>
+            </div>
+
+            <!-- 9. YatriKavach -->
+            <div class="card project-card" data-category="ai">
+                <div class="project-card-body">
+                    <h3><i class="fas fa-shield-alt"></i> 9. YatriKavach (SIH26204)</h3>
+                    <p class="project-subtitle">Research Paper Applied • Offline-First Tourist Safety Platform</p>
+                    <p>Intelligent offline-first tourist safety &amp; journey-continuity platform connecting itinerary, contextual safety scoring, restricted-zone alerts, YatriPass QR credentials, Private Travel Circle live radar, Zero-Net BLE SOS Mesh, and an Authority Response Dashboard.</p>
+                    <div class="project-tech">
+                        <span>Research Paper Applied</span>
+                        <span>BLE SOS Mesh</span>
+                        <span>FastAPI</span>
+                    </div>
+                </div>
+                <a href="https://github.com/ReneshaSagar/YatriKavach" target="_blank" class="btn btn-primary btn-project">View on GitHub</a>
+            </div>
+
+            <!-- 10. Portfolio Website -->
+            <div class="card project-card" data-category="web">
+                <div class="project-card-body">
+                    <h3><i class="fas fa-code"></i> 10. Portfolio Website</h3>
+                    <p class="project-subtitle">Front-End Development • Three.js</p>
+                    <p>Built using HTML, CSS, and Three.js for interactive 3D sphere elements and a modern responsive user experience.</p>
+                    <div class="project-tech">
+                        <span>Three.js</span>
+                        <span>JavaScript</span>
+                    </div>
+                </div>
+                <a href="https://github.com/ReneshaSagar/MYWEBSITE" target="_blank" class="btn btn-primary btn-project">View Source</a>
+            </div>
+
+            <!-- 11. Flight Price Predictions (Moved to end as requested) -->
+            <div class="card project-card" data-category="ai">
+                <div class="project-card-body">
+                    <h3><i class="fas fa-plane-departure"></i> 11. Flight Price Predictions</h3>
+                    <p class="project-subtitle">Machine Learning / Data Science</p>
+                    <p>Developed a prediction model using Python, Numpy, and Pandas to analyze historical flight data and recommend optimal booking times.</p>
+                    <div class="project-tech">
+                        <span>Python</span>
+                        <span>Scikit-Learn</span>
+                    </div>
+                </div>
+                <a href="https://github.com/ReneshaSagar/Flight-Price-Prediction" target="_blank" class="btn btn-primary btn-project">View on GitHub</a>
+            </div>
+
+            <!-- 12. Electora Voting (Moved to end as requested) -->
+            <div class="card project-card" data-category="cyber">
+                <div class="project-card-body">
+                    <h3><i class="fas fa-vote-yea"></i> 12. Electora Voting</h3>
+                    <p class="project-subtitle">Blockchain &amp; Security</p>
+                    <p>A smart voting platform concept focused on integrity and secure electronic ballot management.</p>
+                    <div class="project-tech">
+                        <span>Blockchain</span>
+                        <span>Security</span>
+                    </div>
+                </div>
+                <a href="#" class="btn btn-primary btn-project">Coming Soon</a>
+            </div>
+
+            <!-- 13. HealthLens (Moved to end as requested) -->
+            <div class="card project-card" data-category="ai">
+                <div class="project-card-body">
+                    <h3><i class="fas fa-file-medical"></i> 13. HealthLens (Medical AI Platform)</h3>
+                    <p class="project-subtitle">Gemini API, Firebase Auth, Cloud Firestore, PDF.js</p>
+                    <p>Processes unstructured medical PDFs using PDF.js and Gemini API to generate patient-friendly clinical summaries. Features a robust real-time consent system using Firestore listeners with complete audit logs and a context-aware chatbot retrieving records.</p>
+                    <div class="project-tech">
+                        <span>Gemini API</span>
+                        <span>Firebase</span>
+                        <span>PDF.js</span>
+                    </div>
+                </div>
+                <div class="btn-group-bottom" style="width: 100%;">
+                    <a href="https://github.com/ReneshaSagar/HEALTH_LENS" target="_blank" class="btn btn-primary btn-project" style="flex: 1; text-align: center;">View Code</a>
+                    <a href="https://healthlens-15bf6.web.app" target="_blank" class="btn btn-secondary btn-project" style="flex: 1; text-align: center;">Live Demo</a>
+                </div>
+            </div>
+
+            <!-- 14. WorkItUp (Moved to last as requested) -->
+            <div class="card project-card" data-category="ai">
+                <div class="project-card-body">
+                    <h3><i class="fas fa-briefcase"></i> 14. WorkItUp (AI Skill Evaluation)</h3>
+                    <p class="project-subtitle">Full Stack, Machine Learning, Firebase</p>
+                    <p>AI-driven job-readiness engine for automated skill evaluation using resumes, projects, and self-assessments. Combines multi-stage scoring pipelines with evidence-based scoring and a gap analysis visual roadmap.</p>
+                    <div class="project-tech">
+                        <span>Machine Learning</span>
+                        <span>Full Stack</span>
+                        <span>Firebase</span>
+                    </div>
+                </div>
+                <a href="https://github.com/ReneshaSagar/Workit-UP" target="_blank" class="btn btn-primary btn-project">View on GitHub</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="research" class="section">
+        <h2>Patent &amp; Research Papers</h2>
+        <div class="cards">
+            <!-- Patent + Research Paper 1: Recyc-W Smart Bin -->
+            <div class="card project-card">
+                <div class="project-card-body">
+                    <h3><i class="fas fa-file-signature"></i> Patent &amp; Research Paper 1: Recyc-W (Autonomous Smart Bin)</h3>
+                    <p class="project-subtitle">Patent Application Filed (JIIT) &amp; Research Paper Applied • Documentation Attached</p>
+                    <p>Developed an <strong>Autonomous Smart (Next Generation) Waste Segregation System</strong> combining computer vision ML classification (90%+ accuracy), confidence-adaptive multi-sensor fusion (vision, weight, barcode), automated compression &amp; self-sealing mechanical subsystems (70%+ less manual intervention), and solar-assisted IoT route optimization. Includes both a filed patent and an applied research paper.</p>
+                    <div class="project-tech">
+                        <span>Patent Filed</span>
+                        <span>Research Paper Applied</span>
+                        <span>ML + Sensor Fusion</span>
+                        <span>IoT Smart Bin</span>
+                    </div>
+                </div>
+                <div class="btn-group-bottom" style="align-items: center;">
+                    <a href="AI-Enabled%20Circular%20Smart%20Waste%20Segregation%20and%20Management%20(RECYC-W)%20(1).pdf" target="_blank" class="btn btn-primary btn-project">View Documentation</a>
+                    <span class="status-badge">Research Paper: Link to be attached on publication</span>
+                </div>
+            </div>
+
+            <!-- Research Paper 2: YatriKavach -->
+            <div class="card project-card">
+                <div class="project-card-body">
+                    <h3><i class="fas fa-route"></i> Research Paper 2: YatriKavach (SIH Problem ID: 26204)</h3>
+                    <p class="project-subtitle">Research Paper Applied • Offline-First Intelligent Tourist Safety Platform</p>
+                    <p><strong>What it is:</strong> One context-aware travel safety companion replacing 8+ fragmented maps, weather, SOS, and itinerary apps across 3 layers: <strong>Explore</strong> (smart itinerary optimizer, AI guide, <em>YatriPass</em> consent-based QR Digital Credential), <strong>Protect</strong> (real-time safety score, restricted-zone &amp; weather alerts, Private Travel Circle live radar, offline cache + Zero-Net Bluetooth LE SOS Mesh &amp; predictive SMS drop), and <strong>Respond</strong> (Authority Safety Dashboard, verification &amp; audit trail with DPDP Act 2023 &amp; ISRO Bhuvan geo-fencing).</p>
+                    <div class="project-tech">
+                        <span>Research Paper Applied</span>
+                        <span>Offline-First BLE Mesh</span>
+                        <span>FastAPI Context Engine</span>
+                        <span>ISRO Bhuvan Geo-Fence</span>
+                    </div>
+                </div>
+                <div class="btn-group-bottom" style="align-items: center;">
+                    <a href="https://github.com/ReneshaSagar/YatriKavach" target="_blank" class="btn btn-primary btn-project">View on GitHub</a>
+                    <span class="status-badge">Research Paper: Link to be attached on publication</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="experience" class="section">
+        <h2>Experience</h2>
+
+        <!-- Pinned Center Spotlight: Motherson Technology Services -->
+        <div class="card motherson-pinned-card">
+            <h3><i class="fas fa-robot"></i> AI/ML Intern – Motherson Technology Services</h3>
+            <p class="project-subtitle">Motherson Technology Services | Interned from 3rd June to 3rd August 2026</p>
+
+            <div class="snowflake-banner">
+                <div>
+                    <div class="snowflake-banner-kicker">Core Internship Focus — I Worked On</div>
+                    <div class="snowflake-banner-title">
+                        <i class="far fa-snowflake"></i>
+                        <span>SNOWFLAKE</span>
+                    </div>
+                </div>
+                <div style="color: #d4d4d4; font-size: 0.86rem;">
+                    <strong>3rd June 2026 – 3rd August 2026</strong><br>
+                    Enterprise Data &amp; Semantic AI Layer
+                </div>
+            </div>
+
+            <p>Dealt with the <strong>Snowflake</strong> ecosystem to leverage enterprise data for intelligent decision-making systems. My primary focus was on Semantic Layer Creation, Knowledge Layer Development, Context Engineering, Knowledge Representation, and Agentic AI systems. Because direct enterprise data sharing is strictly restricted and not promoted by organizations, we engineered the architecture in a <strong>cybersafe, privacy-preserving way</strong> that reduces the repetitive workload of data analysts and data scientists while keeping sensitive business records protected. I explored how enterprise data can be transformed into a unified knowledge foundation—and worked on <strong>training models for intent and sentiment understanding</strong>—enabling AI agents to understand business context, reason over interconnected information, and generate accurate responses through Knowledge Graphs, semantic relationships, agent orchestration, and context-aware retrieval mechanisms. This experience provided hands-on exposure to next-generation enterprise AI platforms and knowledge-driven decision-making systems, and I earned a <strong>Letter of Appreciation / Recommendation (LOR)</strong> from Motherson for my AI/ML contributions.</p>
+
+            <div class="enterprise-flow">
+                <span>Enterprise Data</span> <i class="fas fa-long-arrow-alt-right"></i>
+                <span>Knowledge Layer</span> <i class="fas fa-long-arrow-alt-right"></i>
+                <span>Semantic Layer</span> <i class="fas fa-long-arrow-alt-right"></i>
+                <span>Intent &amp; Sentiment AI</span> <i class="fas fa-long-arrow-alt-right"></i>
+                <span>Cybersafe Agents</span> <i class="fas fa-long-arrow-alt-right"></i>
+                <span class="flow-highlight">Unified Intelligence System</span>
+            </div>
+            <div class="project-tech">
+                <span>Snowflake</span>
+                <span>Semantic Layer</span>
+                <span>Knowledge Graphs</span>
+                <span>Context Engineering</span>
+                <span>Cybersafe AI</span>
+                <span>Intent &amp; Sentiment</span>
+                <span>Agentic AI</span>
+                <span>LOR Awarded</span>
+            </div>
+            <div class="motherson-btn-row">
+                <a href="#" class="btn btn-primary btn-project card-link" data-cert-target="motherson_lor"><i class="fas fa-award"></i> View LOR</a>
+                <a href="#" class="btn btn-secondary btn-project card-link" data-cert-target="motherson_cert"><i class="fas fa-certificate"></i> View Certificate</a>
+            </div>
+        </div>
+
+        <!-- Continuous L->R Carousel for Additional Experience Roles -->
+        <div class="showcase-carousel-shell" id="exp-carousel-shell">
+            <button type="button" class="carousel-arrow-btn" id="exp-prev" aria-label="Previous experience"><i class="fas fa-chevron-left"></i></button>
+            <div class="showcase-viewport" id="exp-viewport">
+                <div class="showcase-track" id="exp-track"></div>
+            </div>
+            <button type="button" class="carousel-arrow-btn" id="exp-next" aria-label="Next experience"><i class="fas fa-chevron-right"></i></button>
+        </div>
+
+        <!-- Hidden Source Cards preserving exact full descriptions & tags for modal pop-ups -->
+        <div id="exp-data-cards" style="display:none;">
+            <!-- 2. JAI 2026 Website & Technical Wing -->
+            <div class="card">
+                <h3><i class="fas fa-laptop-code"></i> Website Architect &amp; Technical Wing – JAI 2026 Summit</h3>
+                <p class="project-subtitle">Jaypee Agentic AI International Summit (JIIT Sector-128) | 2026</p>
+                <p>Designed and built the official website for the <strong>Jaypee Agentic AI International Summit (JAI 2026)</strong> alongside Madhav Gairola and served on the Student Organizing Technical Wing overseeing hackathon architecture, technical tracks, computing labs, and execution.</p>
+                <div class="project-tech">
+                    <span>Official Summit Site</span>
+                    <span>Technical Architecture</span>
+                    <span>JIIT Sector-128</span>
+                </div>
+            </div>
+
+            <!-- 3. Head of Technical Club at JIIT -->
+            <div class="card">
+                <h3><i class="fas fa-terminal"></i> Head of Technical Club</h3>
+                <p class="project-subtitle">Jaypee Institute of Information Technology (JIIT) | Technical Leadership</p>
+                <p>Leading the Technical Club at Jaypee Institute of Information Technology — spearheading engineering workshops, hands-on AI &amp; developer hackathons, project mentorship, and campus technical initiatives.</p>
+                <div class="project-tech">
+                    <span>Technical Leadership</span>
+                    <span>Workshops &amp; Hackathons</span>
+                    <span>JIIT</span>
+                </div>
+            </div>
+
+            <!-- 4. Vamunique Combined (Coordinator + Representative for 2 Years) -->
+            <div class="card">
+                <h3><i class="fas fa-users-cog"></i> Coordinator &amp; Representative (2 Years) – Vamunique</h3>
+                <p class="project-subtitle">Vamunique (The Dance Society, JIIT Noida) | 2 Years Combined Leadership</p>
+                <p>Served across <strong>2 years</strong> in both <strong>Representative</strong> and <strong>Coordinator</strong> leadership capacities for Vamunique at JIIT Noida — representing the society across campus cultural initiatives, managing logistics, leading event planning, coordinating members, and ensuring smooth operational workflows.</p>
+                <div class="project-tech">
+                    <span>2 Years Leadership</span>
+                    <span>Coordinator &amp; Rep</span>
+                    <span>Event Management</span>
+                    <span>Community Building</span>
+                </div>
+            </div>
+
+            <!-- 5. GDG Delhi / Cloud Delhi & KNOTICQ -->
+            <div class="card">
+                <h3><i class="fas fa-users"></i> Core Team Member – GDG Delhi / Cloud Delhi &amp; KNOTICQ</h3>
+                <p class="project-subtitle">Google Developer Group &amp; KNOTiC (KNOTICQ) | Tech, Social &amp; Management</p>
+                <p>Active member of the official <strong>Google Developer Group (GDG Delhi / GDG Cloud New Delhi)</strong> Tech, Social, and Management team, as well as the <strong>KNOTICQ (KNOTiC)</strong> developer community — supporting major hackathons, developer conferences, speaker coordination, and community outreach.</p>
+                <div class="project-tech">
+                    <span>GDG Delhi / Cloud</span>
+                    <span>Tech, Social &amp; Mgmt</span>
+                    <span>KNOTICQ Community</span>
+                </div>
+            </div>
+
+            <!-- 6. Earlier Roles: Face of Internshala (JIIT 128) & OSCode Campus Ambassador -->
+            <div class="card">
+                <h3><i class="fas fa-user-tag"></i> Face of Internshala (JIIT 128) &amp; OSCode Campus Ambassador</h3>
+                <p class="project-subtitle">Internshala (ISP) &amp; OSCode | Campus Ambassadorship</p>
+                <p>Selected as the official <strong>Face of Internshala</strong> representing Internshala at <strong>JIIT Sector-128</strong>, leading campus outreach, career awareness drives, and upskilling promotions. Earlier served as a <strong>Campus Ambassador at OSCode</strong>, championing student developer events and peer tech communities.</p>
+                <div class="project-tech">
+                    <span>Face of Internshala</span>
+                    <span>JIIT 128</span>
+                    <span>OSCode Ambassador</span>
+                    <span>Digital Marketing</span>
+                </div>
+            </div>
+        
+        </div>
+    </section>
+
+    <section id="featured" class="section">
+        <h2>Featured Achievements</h2>
+        <div class="showcase-carousel-shell" id="featured-carousel-shell">
+            <button type="button" class="carousel-arrow-btn" id="featured-prev" aria-label="Previous achievement"><i class="fas fa-chevron-left"></i></button>
+            <div class="showcase-viewport" id="featured-viewport">
+                <div class="showcase-track" id="featured-track"></div>
+            </div>
+            <button type="button" class="carousel-arrow-btn" id="featured-next" aria-label="Next achievement"><i class="fas fa-chevron-right"></i></button>
+        </div>
+
+        <!-- Hidden Source Cards preserving exact full descriptions & buttons for modal pop-ups -->
+        <div id="featured-data-cards" style="display:none;">
+            
+            <!-- 1. EchoSphere 1st Runner-Up -->
+            <div class="card project-card">
+                <div class="project-card-body">
+                    <h3><i class="fas fa-trophy"></i> EchoSphere 2026 – 1st Runner-Up (OmniPanel AI)</h3>
+                    <p class="project-subtitle">KNOTiC × Agora Conversational AI Hackathon • Team Ctrl Shift R</p>
+                    <p>🥈 Secured <strong>1st Runner-Up</strong> (Silver Trophy &amp; $800 prize) alongside teammate Madhav Gairola at the EchoSphere Conversational AI Hackathon. Built <strong>OmniPanel AI</strong>, an autonomous multi-agent AI voice interview panel running over a single Agora WebRTC channel with Gemini 2.0 Multimodal Live (&lt;500ms latency) and MediaPipe behavioral scoring.</p>
+                    <div class="project-tech">
+                        <span>1st Runner-Up</span>
+                        <span>Agora WebRTC</span>
+                        <span>Multi-Agent Voice AI</span>
+                    </div>
+                </div>
+                <div class="btn-group-bottom">
+                    <a href="https://github.com/ReneshaSagar/ECHOSPHERE" target="_blank" class="btn btn-primary btn-project">View Project Repo</a>
+                    <a href="https://youtu.be/ijpb1Tmlj2w" target="_blank" class="btn btn-secondary btn-project">Live Demo</a>
+                </div>
+            </div>
+
+            <!-- 2. IIT Bombay MarketMind AI -->
+            <div class="card project-card">
+                <div class="project-card-body">
+                    <h3><i class="fas fa-chart-line"></i> MarketMind AI – Presented at IIT Bombay</h3>
+                    <p class="project-subtitle">PPT Displayed at IIT Bombay by Akash Sharma • Agentic FinTech</p>
+                    <p>📊 Built <strong>MarketMind AI</strong>, a full-stack evidence-first Autonomous Market Intelligence &amp; Decision Engine covering NSE/BSE &amp; NASDAQ/NYSE equities with Agentic RAG, deterministic quantitative analysis, Devil's Advocate risk panel, and trade staging — with our architecture deck <em>Automating Market Intelligence</em> presented at <strong>IIT Bombay</strong> by Akash Sharma.</p>
+                    <div class="project-tech">
+                        <span>IIT Bombay</span>
+                        <span>Agentic RAG</span>
+                        <span>FinTech AI</span>
+                    </div>
+                </div>
+                <div class="btn-group-bottom">
+                    <a href="https://marketmind-ai-ll5m.onrender.com/" target="_blank" class="btn btn-primary btn-project">Live App</a>
+                    <a href="https://drive.google.com/file/d/1igccYowgGChN4E_TbsZ8w937wP9U586H/view?usp=sharing" target="_blank" class="btn btn-secondary btn-project">View IITB PPT</a>
+                </div>
+            </div>
+
+            <!-- 3. JAI 2026 International Summit Website -->
+            <div class="card project-card">
+                <div class="project-card-body">
+                    <h3><i class="fas fa-globe"></i> JAI 2026 – Jaypee Agentic AI International Summit</h3>
+                    <p class="project-subtitle">JIIT Sector-128, Noida (Oct 30–31, 2026) • Supported by RIDE</p>
+                    <p>🌐 Architected and built the official summit website for <strong>JAI 2026</strong> (alongside Madhav Gairola) and served on the Technical Organizing Wing for the international summit featuring 4 Agentic AI tracks (Cybersecurity, Healthcare, NLP, Open Innovation), 6 events, a ₹15L prize pool, and a ₹1Cr RIDE pre-seed pool.</p>
+                    <div class="project-tech">
+                        <span>Official Summit Website</span>
+                        <span>International Summit</span>
+                        <span>Technical Wing</span>
+                    </div>
+                </div>
+                <div class="btn-group-bottom">
+                    <a href="https://www.jiityouthclub128.in/" target="_blank" class="btn btn-primary btn-project">Visit Summit Website</a>
+                    <a href="https://www.linkedin.com/in/reneshasagar/" target="_blank" class="btn btn-secondary btn-project">LinkedIn Post</a>
+                </div>
+            </div>
+
+            <!-- 4. India Innovates 2026 -->
+            <div class="card project-card">
+                <div class="project-card-body">
+                    <h3><i class="fas fa-lightbulb"></i> India Innovates 2026 – National Finalist</h3>
+                    <p class="project-subtitle">Team CTRL SHIFT R • Patent &amp; Research Paper Applied for Recyc-W</p>
+                    <p>🏆 Selected as a National Finalist at India Innovates 2026, held at Bharat Mandapam, New Delhi (Top 100 teams from 25,000+ registrations). Presented <strong>Recyc-W</strong>, a smart waste management and automated recycling segregation system with a patent filed and research paper applied.</p>
+                    <div class="project-tech">
+                        <span>Patent Filed</span>
+                        <span>Research Paper Applied</span>
+                        <span>National Finalist</span>
+                    </div>
+                </div>
+                <div class="btn-group-bottom">
+                    <a href="AI-Enabled%20Circular%20Smart%20Waste%20Segregation%20and%20Management%20(RECYC-W)%20(1).pdf" target="_blank" class="btn btn-primary btn-project">View Documentation</a>
+                </div>
+            </div>
+
+            <!-- 5. Hack4Delhi 2026 -->
+            <div class="card project-card">
+                <div class="project-card-body">
+                    <h3><i class="fas fa-award"></i> Hack4Delhi 2026 (Top 75)</h3>
+                    <p class="project-subtitle">IEEE NSUT • Certificate of Excellence</p>
+                    <p>Ranked among the Top 75 teams nationally. Presented <strong>Electora – Smart Electoral Voting System</strong>, integrating blockchain, cybersecurity, and cryptography concepts to maintain absolute integrity during the voting system.</p>
+                    <div class="project-tech">
+                        <span>Top 75 Teams</span>
+                        <span>Blockchain &amp; Cryptography</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 6. GDG HackFest'25 Finalist -->
+            <div class="card project-card">
+                <div class="project-card-body">
+                    <h3><i class="fas fa-medal"></i> GDG HackFest'25 Finalist</h3>
+                    <p class="project-subtitle">GDG Cloud New Delhi</p>
+                    <p>Reached the finalist position in this major developer hackathon. Developed fintech-based expense tracking and automated financial management application <strong>ExpenseWise</strong> to optimize personal budgeting.</p>
+                    <div class="project-tech">
+                        <span>Finalist</span>
+                        <span>Fintech App</span>
+                    </div>
+                </div>
+            </div>
+        
+            
+            <!-- 7. Google Mentor (LinkedIn Featured Post) -->
+            <div class="card project-card">
+                <div class="project-card-body">
+                    <h3><i class="fas fa-chalkboard-teacher"></i> Mentor at Google Campus Event</h3>
+                    <p class="project-subtitle">Featured LinkedIn Highlight • Community Mentorship</p>
+                    <p>Serving as a Mentor at Google was an incredible experience — guiding student builders on AI engineering, product ideation, rapid prototyping, and hackathon execution while connecting with the wider developer community.</p>
+                    <div class="project-tech">
+                        <span>Mentor</span>
+                        <span>Google Campus</span>
+                        <span>AI &amp; Community</span>
+                    </div>
+                </div>
+                <div class="btn-group-bottom">
+                    <a href="https://www.linkedin.com/in/reneshasagar/" target="_blank" class="btn btn-primary btn-project">View LinkedIn Post</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="social-cultural" class="section">
+        <h2>Social &amp; Cultural Honors</h2>
+        <div class="cards">
+            <div class="card">
+                <h3><i class="fas fa-music"></i> Best Dancer '24</h3>
+                <p class="project-subtitle">Jaypee Institute of Information Technology (JIIT)</p>
+                <p>Awarded <strong>Best Dancer '24</strong> at Jaypee Institute of Information Technology for standout stage performance and choreography.</p>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-crown"></i> Miss Fresher '24</h3>
+                <p class="project-subtitle">Jaypee Institute of Information Technology (JIIT)</p>
+                <p>Crowned <strong>Miss Fresher '24</strong> at Jaypee Institute of Information Technology recognizing talent, confidence, and stage presence.</p>
+            </div>
+            <div class="card">
+                <h3><i class="fas fa-star"></i> Miss Synergy '25</h3>
+                <p class="project-subtitle">Jaypee Institute of Information Technology (JIIT)</p>
+                <p>Awarded the title of <strong>Miss Synergy '25</strong> at Jaypee Institute of Information Technology for cultural excellence and personality.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications" class="section">
+        <h2>Certifications &amp; Achievements</h2>
+
+        <div class="cert-tabs">
+            <button class="cert-tab-btn active" data-tab="cert-tier-1"><i class="fas fa-crown"></i> Elite Recognition (Tier 1)</button>
+            <button class="cert-tab-btn" data-tab="cert-tier-2"><i class="fas fa-graduation-cap"></i> Technical Certs (Tier 2)</button>
+            <button class="cert-tab-btn" data-tab="cert-tier-3"><i class="fas fa-certificate"></i> Leadership &amp; Prof (Tier 3)</button>
+        </div>
+
+        <!-- Tier 1 Content -->
+        <div id="cert-tier-1" class="cert-tab-content tier-1-grid" style="display: grid;">
+            <div class="card cert-card card-link" data-cert-target="cert_india_innovates">
+                <div class="cert-card-body">
+                    <h3>1. India Innovates 2026 – National Finalist &amp; Patent Holder</h3>
+                    <p class="project-subtitle">Team CTRL SHIFT R</p>
+                    <p>🏆 Selected as a National Finalist (Top 100 out of 25,000+ registrations) at Bharat Mandapam, New Delhi. Filed patent &amp; research paper for automated recycling segregation system <strong>Recyc-W</strong>.</p>
+                </div>
+                <a href="#" class="btn btn-primary btn-project">View Certificate</a>
+            </div>
+            <div class="card cert-card card-link" data-cert-target="cert_hacknagpur">
+                <div class="cert-card-body">
+                    <h3>2. HackNagpur 2.0 – TOP 17</h3>
+                    <p class="project-subtitle">GDG Nagpur</p>
+                    <p>Selected among the Top 17 teams. High-value national-level hackathon achievement demonstrating innovation, technical implementation, and competitive problem-solving.</p>
+                </div>
+                <a href="#" class="btn btn-primary btn-project">View Certificate</a>
+            </div>
+            <div class="card cert-card card-link" data-cert-target="cert_gdg_hackfest25">
+                <div class="cert-card-body">
+                    <h3>3. GDG HackFest'25 Finalist</h3>
+                    <p class="project-subtitle">GDG Cloud New Delhi</p>
+                    <p>Finalist position in one of the major GDG hackathons. Strong indicator of software development and innovation capabilities.</p>
+                </div>
+                <a href="#" class="btn btn-primary btn-project">View Certificate</a>
+            </div>
+            <div class="card cert-card card-link" data-cert-target="cert_hack4delhi">
+                <div class="cert-card-body">
+                    <h3>4. Hack4Delhi 2026 – Certificate of Excellence</h3>
+                    <p class="project-subtitle">IEEE NSUT (Top 75 Teams)</p>
+                    <p>Ranked among the Top 75 teams. National-level hackathon recognition demonstrating technical and presentation excellence.</p>
+                </div>
+                <a href="#" class="btn btn-primary btn-project">View Certificate</a>
+            </div>
+            <div class="card cert-card card-link" data-cert-target="cert_innovate3">
+                <div class="cert-card-body">
+                    <h3>5. Innovate 3.0 – Finalist</h3>
+                    <p class="project-subtitle">Unstop</p>
+                    <p>Finalist among competitive innovation submissions. Showcases product development and entrepreneurial thinking.</p>
+                </div>
+                <a href="#" class="btn btn-primary btn-project">View Certificate</a>
+            </div>
+        </div>
+
+        <!-- Tier 2 Content -->
+        <div id="cert-tier-2" class="cert-tab-content cards" style="display: none;">
+            <div class="card cert-card card-link" data-cert-target="cert_cdac">
+                <div class="cert-card-body">
+                    <h3>6. UAS, Sensors &amp; Applications Bootcamp</h3>
+                    <p class="project-subtitle">Centre for Development of Advanced Computing (C-DAC)</p>
+                    <p>Specialized training in drone technology, sensors, and UAV applications.</p>
+                </div>
+                <a href="#" class="btn btn-primary btn-project">View Certificate</a>
+            </div>
+            <div class="card cert-card card-link" data-cert-target="cert2">
+                <div class="cert-card-body">
+                    <h3>7. Play It Safe: Manage Security Risks</h3>
+                    <p class="project-subtitle">Google</p>
+                    <p>Cybersecurity risk management and security fundamentals certificate coursework.</p>
+                </div>
+                <a href="#" class="btn btn-primary btn-project">View Certificate</a>
+            </div>
+            <div class="card cert-card card-link" data-cert-target="cert1">
+                <div class="cert-card-body">
+                    <h3>8. Foundations of Cybersecurity</h3>
+                    <p class="project-subtitle">Google</p>
+                    <p>Core cybersecurity principles, threat detection, and network security practices.</p>
+                </div>
+                <a href="#" class="btn btn-primary btn-project">View Certificate</a>
+            </div>
+            <div class="card cert-card card-link" data-cert-target="cert_hackfest2_participation">
+                <div class="cert-card-body">
+                    <h3>9. HackFest 2.0 Participation</h3>
+                    <p class="project-subtitle">GDG Cloud New Delhi</p>
+                    <p>Participation in advanced technology and software developer challenges.</p>
+                </div>
+                <a href="#" class="btn btn-primary btn-project">View Certificate</a>
+            </div>
+        </div>
+
+        <!-- Tier 3 Content -->
+        <div id="cert-tier-3" class="cert-tab-content cards" style="display: none;">
+            <div class="card cert-card card-link" data-cert-target="cert_internshala_appreciation">
+                <div class="cert-card-body">
+                    <h3>10. Certificate of Appreciation</h3>
+                    <p class="project-subtitle">Internshala</p>
+                    <p>Recognition for outstanding contributions and leadership as Internshala Student Partner.</p>
+                </div>
+                <a href="#" class="btn btn-primary btn-project">View Certificate</a>
+            </div>
+            <div class="card cert-card card-link" data-cert-target="cert_internshala_face">
+                <div class="cert-card-body">
+                    <h3>11. Face of Internshala</h3>
+                    <p class="project-subtitle">Internshala</p>
+                    <p>Official recognition for representing Internshala at Jaypee Institute of Information Technology (JIIT).</p>
+                </div>
+                <a href="#" class="btn btn-primary btn-project">View Certificate</a>
+            </div>
+            <div class="card cert-card card-link" data-cert-target="cert_internshala_webinar2">
+                <div class="cert-card-body">
+                    <h3>12. ISP 57 Registrations Contest Webinar</h3>
+                    <p class="project-subtitle">Internshala</p>
+                    <p>Marketing, communication, and campus outreach professional training webinar.</p>
+                </div>
+                <a href="#" class="btn btn-primary btn-project">View Certificate</a>
+            </div>
+            <div class="card cert-card card-link" data-cert-target="cert_internshala_webinar1">
+                <div class="cert-card-body">
+                    <h3>13. ISP 57 Trainings Contest Webinar</h3>
+                    <p class="project-subtitle">Internshala</p>
+                    <p>Active participation in the ISP 57 First Trainings Contest professional webinar.</p>
+                </div>
+                <a href="#" class="btn btn-primary btn-project">View Certificate</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section">
+        <h2>Contact Me</h2>
+        <div class="contact-info">
+            <p><strong>Email:</strong> <a href="mailto:reneshasagar@gmail.com">reneshasagar@gmail.com</a></p>
+            <p><strong>Phone:</strong> +91 98105 56215</p>
+            <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/reneshasagar/" target="_blank">https://www.linkedin.com/in/reneshasagar/</a></p>
+        </div>
+    </section>
+
+    <section id="skills" class="skills-portal-transition" aria-label="Open Skills Universe Portal">
+        <div id="skills-portal-sticky" class="skills-portal-sticky">
+            <div class="skills-portal-grid" aria-hidden="true"></div>
+            <span class="skills-portal-annotation top-left">NEXT CHAPTER</span>
+
+            <div id="skills-portal-zoom-layer" class="skills-portal-zoom-layer" aria-hidden="true">
+                <div id="skills-orbital-artwork" class="skills-orbital-artwork">
+                    <svg viewBox="0 0 400 400" xmlns="http://www.w3.org/2000/svg">
+                        <defs>
+                            <clipPath id="portal-orb-clip">
+                                <circle cx="200" cy="200" r="124" />
+                            </clipPath>
+                            <pattern id="portal-scanlines" width="5" height="5" patternUnits="userSpaceOnUse">
+                                <path d="M0 0H5" stroke="#050505" stroke-width="1" opacity="0.28" />
+                            </pattern>
+                            <radialGradient id="portal-shade" cx="50%" cy="50%" r="50%">
+                                <stop offset="50%" stop-color="#050505" stop-opacity="0" />
+                                <stop offset="100%" stop-color="#050505" stop-opacity="0.34" />
+                            </radialGradient>
+                        </defs>
+
+                        <!-- Outer blue sphere -->
+                        <circle cx="200" cy="200" r="124" fill="#15803d" />
+
+                        <!-- Clipped inner bright-blue parallax orb + scanlines + vignette -->
+                        <g clip-path="url(#portal-orb-clip)">
+                            <circle id="portal-inner-orb" cx="233" cy="174" r="94" fill="#1db954" style="transform-origin: 50% 50%; transform-box: fill-box; transition: transform 0.14s linear;" />
+                            <circle cx="200" cy="200" r="124" fill="url(#portal-scanlines)" />
+                            <circle cx="200" cy="200" r="124" fill="url(#portal-shade)" />
+                        </g>
+
+                        <!-- Dashed white outer halo -->
+                        <circle cx="200" cy="200" r="133" fill="none" stroke="#ffffff" stroke-width="0.6" stroke-dasharray="2 6" opacity="0.55" />
+
+                        <!-- 3 tilted white orbital rings + orbiting satellite dot -->
+                        <g class="portal-orbital-rings" fill="none" stroke="#ffffff" stroke-width="0.85" opacity="0.7">
+                            <ellipse cx="200" cy="200" rx="182" ry="61" transform="rotate(-35 200 200)" />
+                            <ellipse cx="200" cy="200" rx="182" ry="80" transform="rotate(25 200 200)" />
+                            <ellipse cx="200" cy="200" rx="182" ry="100" transform="rotate(75 200 200)" />
+                            <g transform="rotate(-35 200 200)">
+                                <circle r="4.5" fill="#ffffff" stroke="none">
+                                    <animateMotion dur="12s" repeatCount="indefinite" path="M 382 200 A 182 61 0 1 1 18 200 A 182 61 0 1 1 382 200" />
+                                </circle>
+                            </g>
+                        </g>
+                    </svg>
+                </div>
+            </div>
+
+            <div id="skills-portal-content" class="skills-portal-content">
+                <span class="skills-portal-eyebrow">SKILLS UNIVERSE</span>
+                <h2 class="skills-portal-title">Open Skills<br>Universe</h2>
+                <a href="skills.html" class="skills-portal-cta">Explore Skills →</a>
+            </div>
+
+            <span class="skills-portal-annotation top-center">MOVE YOUR CURSOR</span>
+
+            <a href="skills.html" id="skills-scroll-indicator" class="skills-scroll-indicator">
+                <span>Scroll down to explore</span>
+                <div class="skills-scroll-track">
+                    <div class="skills-scroll-bar"></div>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <footer>
+        <p>© 2026 Renesha Sagar. All Rights Reserved.</p>
+    </footer>
+
+    <div id="certModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <div class="modal-body"></div>
+        </div>
+    </div>
+
+    <!-- Folksite Card Toast & Options Sheet Modal (viewport-fixed) -->
+    <div id="fs-toast" class="fs-toast" role="status" aria-live="polite"></div>
+    <div id="fs-sheet-backdrop" class="fs-sheet-backdrop" role="dialog" aria-modal="true" aria-labelledby="fs-sheet-title">
+        <div class="fs-sheet">
+            <div class="fs-sheet-head">
+                <span id="fs-sheet-title" class="fs-sheet-title">Profile Options</span>
+                <button type="button" id="fs-sheet-close" class="fs-sheet-close" aria-label="Close options">&times;</button>
+            </div>
+            <div class="fs-sheet-actions">
+                <button type="button" id="fs-sheet-share" class="fs-sheet-action"><i class="fas fa-share-alt"></i> Share this link</button>
+                <button type="button" id="fs-sheet-copy" class="fs-sheet-action"><i class="far fa-copy"></i> Copy link</button>
+                <a id="fs-sheet-open" href="#" target="_blank" rel="noopener" class="fs-sheet-action"><i class="fas fa-external-link-alt"></i> Open in new tab</a>
+            </div>
+        </div>
+    </div>
+
+    
+    <script type="module" src="script.js"></script>
+    <script src="folksite-card.js" defer></script>
+
+    <!-- Interactive script to handle tab switching dynamically -->
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const tabBtns = document.querySelectorAll('.cert-tab-btn');
+            const tabContents = document.querySelectorAll('.cert-tab-content');
+
+            tabBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    tabBtns.forEach(b => b.classList.remove('active'));
+                    btn.classList.add('active');
+
+                    const target = btn.getAttribute('data-tab');
+                    tabContents.forEach(content => {
+                        if (content.id === target) {
+                            content.style.display = 'grid';
+                            content.style.opacity = '1';
+                        } else {
+                            content.style.display = 'none';
+                        }
+                    });
+                });
+            });
+
+            // Scroll reveal fallback so sections never stay dimmed or invisible on deep scroll/anchor jumps
+            const revealVisibleSections = () => {
+                document.querySelectorAll('.section').forEach(sec => {
+                    const rect = sec.getBoundingClientRect();
+                    if (rect.top < window.innerHeight * 0.95) {
+                        sec.style.opacity = '1';
+                        sec.style.transform = 'translateY(0)';
+                    }
+                });
+            };
+            window.addEventListener('scroll', revealVisibleSections, { passive: true });
+            revealVisibleSections();
+        });
+    </script>
+</body>
+</html>
