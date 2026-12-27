@@ -29,7 +29,7 @@
         const shell = $('fs-mobile-shell');
         const spacer = $('fs-scale-spacer');
         if (!shell || !spacer) return;
-        const scale = window.innerWidth <= 560 ? 0.518 : 0.671;
+        const scale = window.innerWidth <= 768 ? 0.605 : 0.671;
         spacer.style.height = `${Math.ceil(shell.offsetHeight * scale)}px`;
     }
 

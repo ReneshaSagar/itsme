@@ -4,8 +4,8 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Renesha Sagar | Portfolio</title>
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="folksite-card.css">
+    <link rel="stylesheet" href="style.css?v=mob3">
+    <link rel="stylesheet" href="folksite-card.css?v=mob3">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     <script type="importmap">
         {
@@ -19,6 +19,11 @@
         .section {
             padding: 3rem 2rem;
             margin-bottom: 1rem;
+        }
+        @media (max-width: 768px) {
+            .section {
+                padding: 2rem 1rem !important;
+            }
         }
 
         /* Light Mode color overrides for absolute readability */
@@ -338,12 +343,17 @@
                 <li><a href="#contact">Contact</a></li>
                 <li><a href="RENESHA_RESUME.pdf" target="_blank" rel="noopener" class="nav-resume-link">Resume</a></li>
             </ul>
-            <button id="theme-toggle" class="theme-toggle-btn" role="switch" aria-checked="true" aria-label="Toggle dark and light theme">
-                <span class="toggle-track">
-                    <span class="toggle-label">DARK</span>
-                    <span class="toggle-knob"></span>
-                </span>
-            </button>
+            <div class="nav-right-controls">
+                <button id="theme-toggle" class="theme-toggle-btn" role="switch" aria-checked="true" aria-label="Toggle dark and light theme">
+                    <span class="toggle-track">
+                        <span class="toggle-label">DARK</span>
+                        <span class="toggle-knob"></span>
+                    </span>
+                </button>
+                <button type="button" id="mobile-menu-btn" class="mobile-menu-btn" aria-label="Toggle navigation menu" aria-expanded="false">
+                    <i class="fas fa-bars"></i>
+                </button>
+            </div>
         </div>
     </nav>
 

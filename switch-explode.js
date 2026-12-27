@@ -474,13 +474,18 @@ export function mountSwitchExplode(container, { onAssembled } = {}) {
         calloutSvg.style.opacity = showAlpha.toFixed(3);
         calloutLayer.style.opacity = showAlpha.toFixed(3);
 
-        if (showAlpha <= 0.01 || w < 520) return;
+        if (showAlpha <= 0.01 || w < 260) {
+            calloutSvg.style.opacity = '0';
+            calloutLayer.style.opacity = '0';
+            return;
+        }
 
-        const leftLabelX = Math.round(w * 0.28);
-        const rightLabelX = Math.round(w * 0.72);
-        const topPad = Math.max(42, h * 0.13);
-        const botPad = Math.max(42, h * 0.13);
-        const span = Math.max(140, h - topPad - botPad);
+        const isNarrow = w < 560;
+        const leftLabelX = Math.round(w * (isNarrow ? 0.275 : 0.28));
+        const rightLabelX = Math.round(w * (isNarrow ? 0.725 : 0.72));
+        const topPad = Math.max(36, h * (isNarrow ? 0.14 : 0.13));
+        const botPad = Math.max(36, h * (isNarrow ? 0.14 : 0.13));
+        const span = Math.max(120, h - topPad - botPad);
 
         PARTS.forEach((p, idx) => {
             const node = calloutNodes[idx];
@@ -494,14 +499,14 @@ export function mountSwitchExplode(container, { onAssembled } = {}) {
 
             if (def.side === 'left') {
                 const ly = topPad + (def.slot / 3) * span;
-                const elbowX = Math.max(leftLabelX + 22, Math.min(sx - 18, w * 0.36));
-                node.line.setAttribute('points', `${sx.toFixed(1)},${sy.toFixed(1)} ${elbowX.toFixed(1)},${ly.toFixed(1)} ${(leftLabelX + 8).toFixed(1)},${ly.toFixed(1)}`);
+                const elbowX = Math.max(leftLabelX + (isNarrow ? 10 : 22), Math.min(sx - 10, w * 0.36));
+                node.line.setAttribute('points', `${sx.toFixed(1)},${sy.toFixed(1)} ${elbowX.toFixed(1)},${ly.toFixed(1)} ${(leftLabelX + 6).toFixed(1)},${ly.toFixed(1)}`);
                 node.item.style.left = `${leftLabelX}px`;
                 node.item.style.top = `${ly.toFixed(1)}px`;
             } else {
                 const ly = topPad + ((def.slot + 0.16) / 3.16) * span;
-                const elbowX = Math.min(rightLabelX - 22, Math.max(sx + 18, w * 0.64));
-                node.line.setAttribute('points', `${sx.toFixed(1)},${sy.toFixed(1)} ${elbowX.toFixed(1)},${ly.toFixed(1)} ${(rightLabelX - 8).toFixed(1)},${ly.toFixed(1)}`);
+                const elbowX = Math.min(rightLabelX - (isNarrow ? 10 : 22), Math.max(sx + 10, w * 0.64));
+                node.line.setAttribute('points', `${sx.toFixed(1)},${sy.toFixed(1)} ${elbowX.toFixed(1)},${ly.toFixed(1)} ${(rightLabelX - 6).toFixed(1)},${ly.toFixed(1)}`);
                 node.item.style.left = `${rightLabelX}px`;
                 node.item.style.top = `${ly.toFixed(1)}px`;
             }
@@ -572,7 +577,8 @@ export function mountSwitchExplode(container, { onAssembled } = {}) {
         explodeT += (explodeTarget - explodeT) * 0.16;
         if (Math.abs(explodeTarget - explodeT) < 0.008) explodeT = explodeTarget;
 
-        const targetZ = 9.4 + explodeT * 4.5;
+        const isMobileStage = (container.clientWidth || 860) < 560;
+        const targetZ = (isMobileStage ? 11.4 : 9.4) + explodeT * (isMobileStage ? 6.2 : 4.5);
         camera.position.z += (targetZ - camera.position.z) * 0.12;
 
         if (!dragging) {

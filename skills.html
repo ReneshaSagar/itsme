@@ -24,7 +24,55 @@
         @media (max-width: 992px) {
             .skills-page-container {
                 flex-direction: column;
-                padding-top: 6rem;
+                padding-top: 4.8rem;
+            }
+            .skills-header {
+                top: 0;
+                left: 0;
+                width: 100%;
+                padding: 0.7rem 1rem;
+                box-sizing: border-box;
+                background: rgba(5, 5, 5, 0.92);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+            }
+            .light-mode .skills-header {
+                background: rgba(255, 255, 255, 0.94);
+                border-bottom: 1px solid #e5e5e5;
+            }
+            .coverflow-nav-btn {
+                width: 44px;
+                height: 44px;
+            }
+            .coverflow-dot {
+                padding: 12px 0;
+                height: 32px;
+                box-sizing: border-box;
+                background: transparent !important;
+                display: inline-flex;
+                align-items: center;
+                position: relative;
+            }
+            .coverflow-dot.active {
+                background: transparent !important;
+            }
+            .coverflow-dot::before {
+                content: "";
+                display: block;
+                width: 100%;
+                height: 8px;
+                border-radius: 999px;
+                background: rgba(255, 255, 255, 0.28);
+            }
+            .coverflow-dot.active::before {
+                background: #1db954;
+            }
+            .light-mode .coverflow-dot::before {
+                background: rgba(0, 0, 0, 0.22);
+            }
+            .light-mode .coverflow-dot.active::before {
+                background: #15803d;
             }
         }
 
@@ -613,6 +661,62 @@
             color: #ffffff;
             border-color: #15803d;
         }
+
+        /* Mobile overrides placed AFTER base rules so cascade wins cleanly */
+        @media (max-width: 992px) {
+            .skills-page-container {
+                flex-direction: column;
+                padding-top: 4.8rem;
+            }
+            .skills-header {
+                top: 0;
+                left: 0;
+                width: 100%;
+                padding: 0.7rem 1rem;
+                box-sizing: border-box;
+                background: rgba(5, 5, 5, 0.96);
+                backdrop-filter: blur(12px);
+                -webkit-backdrop-filter: blur(12px);
+                border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            .light-mode .skills-header {
+                background: rgba(255, 255, 255, 0.96);
+                border-bottom: 1px solid #e5e5e5;
+            }
+            .coverflow-nav-btn {
+                width: 44px;
+                height: 44px;
+            }
+            .coverflow-dot {
+                padding: 12px 0;
+                height: 32px;
+                box-sizing: border-box;
+                background: transparent !important;
+                display: inline-flex;
+                align-items: center;
+                position: relative;
+            }
+            .coverflow-dot.active {
+                background: transparent !important;
+            }
+            .coverflow-dot::before {
+                content: "";
+                display: block;
+                width: 100%;
+                height: 8px;
+                border-radius: 999px;
+                background: rgba(255, 255, 255, 0.28);
+            }
+            .coverflow-dot.active::before {
+                background: #1db954;
+            }
+            .light-mode .coverflow-dot::before {
+                background: rgba(0, 0, 0, 0.22);
+            }
+            .light-mode .coverflow-dot.active::before {
+                background: #15803d;
+            }
+        }
     </style>
 </head>
 <body>
@@ -939,7 +1043,7 @@
 
             const layoutCoverflow = () => {
                 const isNarrow = window.innerWidth <= 576;
-                const gapPx = isNarrow ? 150 : 210;
+                const gapPx = isNarrow ? 128 : 210;
                 cardEls.forEach((card, i) => {
                     let rel = i - activeIndex;
                     if (rel > N / 2) rel -= N;

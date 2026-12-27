@@ -25,6 +25,24 @@ document.addEventListener('DOMContentLoaded', () => {
         setTheme(body.classList.contains('light-mode') ? 'dark' : 'light');
     });
 
+    // --- 0b. Mobile Hamburger Menu Toggle (no effect on desktop > 900px) ---
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const navLinks = document.querySelector('.nav-links');
+    if (mobileMenuBtn && navLinks) {
+        mobileMenuBtn.addEventListener('click', () => {
+            const open = navLinks.classList.toggle('is-open');
+            mobileMenuBtn.setAttribute('aria-expanded', String(open));
+            mobileMenuBtn.innerHTML = open ? '<i class="fas fa-times"></i>' : '<i class="fas fa-bars"></i>';
+        });
+        navLinks.querySelectorAll('a').forEach((a) => {
+            a.addEventListener('click', () => {
+                navLinks.classList.remove('is-open');
+                mobileMenuBtn.setAttribute('aria-expanded', 'false');
+                mobileMenuBtn.innerHTML = '<i class="fas fa-bars"></i>';
+            });
+        });
+    }
+
     // --- 1. Hero Animated Circuitry Background (replaces square grid) ---
     const circuitCanvas = document.getElementById('hero-circuit-canvas');
     if (circuitCanvas) {
@@ -274,8 +292,9 @@ document.addEventListener('DOMContentLoaded', () => {
             const elH = berylEl.offsetHeight || 300;
             const sy = window.scrollY;
 
-            // Auto-assemble immediately when user scrolls away from hero
-            if (heroExploded && sy > 80 && switchCtrl) {
+            // Auto-assemble immediately when user scrolls away from hero (generous margin on mobile so users can inspect layers)
+            const collapseThreshold = vw <= 800 ? 280 : 80;
+            if (heroExploded && sy > collapseThreshold && switchCtrl) {
                 heroExploded = false;
                 switchCtrl.setExploded(false, true);
                 berylEl.style.visibility = 'visible';
@@ -614,7 +633,7 @@ document.addEventListener('DOMContentLoaded', () => {
             portalZoom.style.transform = `scale(${zoomScale.toFixed(3)})`;
             portalZoom.style.opacity = zoomFade.toFixed(3);
 
-            if (!portalNavigating && delta > 0 && p >= 0.94) {
+            if (window.innerWidth > 768 && !portalNavigating && delta > 0 && p >= 0.94) {
                 portalNavigating = true;
                 window.location.href = 'skills.html';
             }
