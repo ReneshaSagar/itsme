@@ -394,7 +394,8 @@ vec4 sampleAt(vec2 frag, out float sig) {
             }
             glass = 1.0;
         } else {
-            float glowVal = uGlow * exp(-max(minD, 0.0) / (0.045 + pxW));
+            float edgeFade = smoothstep(0.18, 0.02, minD);
+            float glowVal = uGlow * exp(-max(minD, 0.0) / (0.045 + pxW)) * edgeFade;
             col = vec3(0.85, 0.85, 0.95);
             glass = clamp(glowVal * 1.6, 0.0, 0.55);
         }
@@ -402,7 +403,9 @@ vec4 sampleAt(vec2 frag, out float sig) {
 
     col = 1.0 - exp(-col * 1.35);
     col = mix(col, legC, legA);
-    return vec4(col, glass);
+    col = clamp(col, 0.0, 1.0);
+    glass = clamp(glass, 0.0, 1.0);
+    return vec4(col * glass, glass);
 }
 
 const vec2 RG[5] = vec2[5](vec2(0.0), vec2(0.125, 0.375), vec2(-0.375, 0.125), vec2(0.375, -0.125), vec2(-0.125, -0.375));
@@ -425,14 +428,14 @@ void main() {
     }
     outC /= n;
 
+    float a = clamp(outC.a, 0.0, 1.0);
+    vec3 rgb = a > 1e-4 ? clamp(outC.rgb / a, 0.0, 1.0) : vec3(0.0);
     uvec2 cell = uvec2(frag);
     float r = float(hashU(uvec3(cell, uint(uSeed))) >> 8) / 16777216.0;
-    float lum = dot(outC.rgb, vec3(0.299, 0.587, 0.114));
-    outC.rgb += (r - 0.5) * uGrain * (0.25 + 0.75 * smoothstep(0.0, 0.35, lum) * (1.0 - 0.6 * lum)) * outC.a;
-
-    // Composite cleanly with premultiplied-ready alpha over transparent canvas so the hero backdrop shines right through
-    vec3 finalRgb = clamp(uBg * (1.0 - outC.a) + outC.rgb * outC.a, 0.0, 1.0);
-    outColor = vec4(clamp(outC.rgb, 0.0, 1.0), clamp(outC.a, 0.0, 1.0));
+    float lum = dot(rgb, vec3(0.299, 0.587, 0.114));
+    rgb += (r - 0.5) * uGrain * (0.25 + 0.75 * smoothstep(0.0, 0.35, lum) * (1.0 - 0.6 * lum));
+    rgb = clamp(rgb, 0.0, 1.0);
+    outColor = vec4(rgb * a, a);
 }`;
 
 function num(v, fb) {
@@ -518,7 +521,7 @@ export function mountBerylCap(root, options = {}) {
     const gl = canvas.getContext('webgl2', {
         antialias: false,
         alpha: true,
-        premultipliedAlpha: false,
+        premultipliedAlpha: true,
         powerPreference: 'low-power',
         preserveDrawingBuffer: false,
     });

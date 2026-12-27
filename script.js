@@ -1,5 +1,5 @@
 import * as THREE from 'three';
-import { mountBerylCap } from './beryl-cap.js';
+import { mountBerylCap } from './beryl-cap.js?v=mob4';
 import { mountSwitchExplode } from './switch-explode.js';
 import { mountWhirlCarousel } from './whirl-carousel.js';
 
