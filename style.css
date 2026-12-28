@@ -1510,8 +1510,8 @@ body.scrolled #sphere-wrapper {
 .light-mode .hero-geo-bar,
 .light-mode .hero-geo-left,
 .light-mode .hero-geo-right {
-    color: #171717;
-    opacity: 0.85;
+    color: #000000;
+    opacity: 1;
 }
 
 /* 3. Green Back-to-Top Floating Button */
