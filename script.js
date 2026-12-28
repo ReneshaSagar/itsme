@@ -2,6 +2,8 @@ import * as THREE from 'three';
 import { mountBerylCap } from './beryl-cap.js?v=mob4';
 import { mountSwitchExplode } from './switch-explode.js';
 import { mountWhirlCarousel } from './whirl-carousel.js';
+import { mountCertCoverflow } from './cert-coverflow.js?v=mob7';
+import { mountMoodSpire } from './mood-spire.js?v=mob8';
 
 document.addEventListener('DOMContentLoaded', () => {
     const body = document.body;
@@ -278,6 +280,7 @@ document.addEventListener('DOMContentLoaded', () => {
     if (berylEl && heroKeyAnchor) {
         const dockIds = ['about', 'projects', 'research', 'experience', 'featured', 'social-cultural', 'certifications'];
         const dockSides = ['left', 'right', 'left', 'right', 'left', 'right', 'left'];
+        const contactDock = document.getElementById('contact-esc-dock');
         const smoothstep = (t) => t * t * (3 - 2 * t);
         const lerp = (a, b, t) => a + (b - a) * t;
         const clamp = (v, lo, hi) => Math.min(hi, Math.max(lo, v));
@@ -343,6 +346,21 @@ document.addEventListener('DOMContentLoaded', () => {
                 });
             });
 
+            // Dock cleanly at bottom-right below the Contact Postcard (never overlapping postcard or sphere)
+            const contactSec = document.getElementById('contact');
+            if (contactSec && contactDock) {
+                const dRect = contactDock.getBoundingClientRect();
+                const dScale = clamp(Math.min(dRect.width, dRect.height) / (elW * 0.82), 0.34, 0.46);
+                anchors.push({
+                    scroll: Math.max(anchors[anchors.length - 1].scroll + 180, contactSec.offsetTop - vh * 0.25),
+                    x: dRect.left + dRect.width / 2 - elW / 2,
+                    y: dRect.top + dRect.height / 2 - elH / 2,
+                    scale: dScale,
+                    yaw: -18,
+                    nod: -4,
+                });
+            }
+
             for (let i = 1; i < anchors.length; i++) {
                 if (anchors[i].scroll <= anchors[i - 1].scroll + 40) {
                     anchors[i].scroll = anchors[i - 1].scroll + 140;
@@ -375,9 +393,10 @@ document.addEventListener('DOMContentLoaded', () => {
             }
 
             let opacity = 1;
-            if (portalSection) {
-                const pRect = portalSection.getBoundingClientRect();
-                opacity = clamp((pRect.top - vh * 0.25) / (vh * 0.5), 0, 1);
+            const locSec = document.getElementById('location') || portalSection;
+            if (locSec) {
+                const lRect = locSec.getBoundingClientRect();
+                opacity = clamp((lRect.top - vh * 0.2) / (vh * 0.45), 0, 1);
             }
 
             return {
@@ -707,4 +726,201 @@ document.addEventListener('DOMContentLoaded', () => {
             modalBody.innerHTML = '';
         }
     };
+
+    // --- 11. Active Green Navigation Tab Tracking (Click + Scroll Spy, excludes Resume) ---
+    const sectionNavLinks = Array.from(document.querySelectorAll('.nav-links a[href^="#"]'))
+        .filter((a) => !a.classList.contains('nav-resume-link'));
+
+    function setActiveNav(id) {
+        sectionNavLinks.forEach((a) => {
+            a.classList.toggle('nav-active', a.getAttribute('href') === `#${id}`);
+        });
+    }
+
+    sectionNavLinks.forEach((a) => {
+        a.addEventListener('click', () => {
+            const href = a.getAttribute('href') || '';
+            if (href.startsWith('#')) setActiveNav(href.slice(1));
+        });
+    });
+
+    const spyIds = sectionNavLinks
+        .map((a) => (a.getAttribute('href') || '').slice(1))
+        .filter((id) => !!document.getElementById(id));
+
+    function updateNavSpy() {
+        const sy = window.scrollY;
+        if (sy < 180) {
+            sectionNavLinks.forEach((a) => a.classList.remove('nav-active'));
+            return;
+        }
+        const marker = sy + Math.min(220, window.innerHeight * 0.28);
+        let activeId = spyIds[0];
+        for (const id of spyIds) {
+            const el = document.getElementById(id);
+            if (el && el.offsetTop <= marker) activeId = id;
+        }
+        if (activeId) setActiveNav(activeId);
+    }
+    window.addEventListener('scroll', updateNavSpy, { passive: true });
+    updateNavSpy();
+
+    // --- 12. Green Back-to-Top Button ---
+    const backToTopBtn = document.getElementById('back-to-top-btn');
+    if (backToTopBtn) {
+        const toggleTopBtn = () => {
+            backToTopBtn.classList.toggle('is-visible', window.scrollY > 320);
+        };
+        window.addEventListener('scroll', toggleTopBtn, { passive: true });
+        toggleTopBtn();
+        backToTopBtn.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+    }
+
+    // --- 13. Certifications ShardCarousel (Puzzle) + Tier Tabs + 3D Flip Modal ---
+    const shardStage = document.getElementById('cert-shard-stage');
+    const shardPrev = document.getElementById('cert-shard-prev');
+    const shardNext = document.getElementById('cert-shard-next');
+    const flipModal = document.getElementById('certFlipModal');
+    const flipCard = document.getElementById('cert-flip-card');
+    const flipClose = document.getElementById('cert-flip-close');
+    const flipFrontBadge = document.getElementById('cert-flip-front-badge');
+    const flipFrontTitle = document.getElementById('cert-flip-front-title');
+    const flipBackBadge = document.getElementById('cert-flip-back-badge');
+    const flipBackTitle = document.getElementById('cert-flip-back-title');
+    const flipBackSub = document.getElementById('cert-flip-back-subtitle');
+    const flipBackDesc = document.getElementById('cert-flip-back-desc');
+    const flipViewBtn = document.getElementById('cert-flip-view-btn');
+
+    const TIER_LABELS = {
+        'cert-tier-1': 'Tier 1 · Elite',
+        'cert-tier-2': 'Tier 2 · Technical',
+        'cert-tier-3': 'Tier 3 · Leadership',
+    };
+
+    function parseTierCards(tabId) {
+        const wrap = document.getElementById(tabId);
+        if (!wrap) return [];
+        const tierLabel = TIER_LABELS[tabId] || 'Tier 1';
+        return Array.from(wrap.querySelectorAll('.cert-card')).map((el, idx) => {
+            const title = el.querySelector('h3')?.textContent.trim() || '';
+            const subtitle = el.querySelector('.project-subtitle')?.textContent.trim() || '';
+            const body = el.querySelector('.cert-card-body');
+            const descHTML = body
+                ? Array.from(body.querySelectorAll('p'))
+                      .filter((p) => !p.classList.contains('project-subtitle'))
+                      .map((p) => p.outerHTML)
+                      .join('')
+                : '';
+            const certTarget = el.getAttribute('data-cert-target') || '';
+            const asset = certs[certTarget] || '';
+            const thumbUrl = asset && !asset.toLowerCase().endsWith('.pdf') ? asset : '';
+            return {
+                title,
+                subtitle,
+                descHTML,
+                certTarget,
+                thumbUrl,
+                tierLabel,
+                indexLabel: String(idx + 1).padStart(2, '0'),
+            };
+        });
+    }
+
+    function openFlipModal(card) {
+        if (!flipModal || !flipCard || !card) return;
+        if (flipFrontBadge) flipFrontBadge.textContent = card.tierLabel;
+        if (flipFrontTitle) flipFrontTitle.textContent = card.title;
+        if (flipBackBadge) flipBackBadge.textContent = card.tierLabel;
+        if (flipBackTitle) flipBackTitle.textContent = card.title;
+        if (flipBackSub) flipBackSub.textContent = card.subtitle;
+        if (flipBackDesc) flipBackDesc.innerHTML = card.descHTML;
+        if (flipViewBtn) {
+            flipViewBtn.setAttribute('data-cert-target', card.certTarget || '');
+            flipViewBtn.style.display = card.certTarget && certs[card.certTarget] ? 'inline-flex' : 'none';
+        }
+        flipCard.classList.remove('is-flipped');
+        flipModal.classList.add('is-open');
+        flipModal.setAttribute('aria-hidden', 'false');
+        requestAnimationFrame(() => {
+            requestAnimationFrame(() => flipCard.classList.add('is-flipped'));
+        });
+    }
+
+    function closeFlipModal() {
+        if (!flipModal || !flipCard) return;
+        flipCard.classList.remove('is-flipped');
+        flipModal.setAttribute('aria-hidden', 'true');
+        window.setTimeout(() => flipModal.classList.remove('is-open'), 240);
+    }
+
+    flipClose?.addEventListener('click', closeFlipModal);
+    flipModal?.addEventListener('click', (e) => {
+        if (e.target === flipModal) closeFlipModal();
+    });
+    flipViewBtn?.addEventListener('click', () => {
+        closeFlipModal();
+    });
+
+    if (shardStage) {
+        const coverflowCtrl = mountCertCoverflow(shardStage, {
+            cards: parseTierCards('cert-tier-1'),
+            autoplay: true,
+            delay: 2.6,
+            autoplayDirection: 'leftToRight',
+            onSelectCenter: (card) => openFlipModal(card),
+        });
+        shardPrev?.addEventListener('click', () => coverflowCtrl?.step(-1));
+        shardNext?.addEventListener('click', () => coverflowCtrl?.step(1));
+
+        document.querySelectorAll('.cert-tab-btn').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.cert-tab-btn').forEach((b) => b.classList.remove('active'));
+                btn.classList.add('active');
+                const tabId = btn.getAttribute('data-tab');
+                if (tabId) coverflowCtrl?.setCards(parseTierCards(tabId));
+            });
+        });
+    }
+
+    // --- 14. Formspree Contact Postcard Submission ---
+    const postcardForm = document.getElementById('postcard-form');
+    const postcardStatus = document.getElementById('postcard-status');
+    if (postcardForm && postcardStatus) {
+        postcardForm.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const submitBtn = postcardForm.querySelector('button[type="submit"]');
+            if (submitBtn) submitBtn.disabled = true;
+            postcardStatus.classList.remove('is-error');
+            postcardStatus.textContent = 'Sending postcard...';
+            try {
+                const res = await fetch(postcardForm.action, {
+                    method: 'POST',
+                    body: new FormData(postcardForm),
+                    headers: { Accept: 'application/json' },
+                });
+                if (res.ok) {
+                    postcardStatus.textContent = 'Postcard sent! Thank you — I will reply soon.';
+                    postcardForm.reset();
+                } else {
+                    const data = await res.json().catch(() => ({}));
+                    postcardStatus.classList.add('is-error');
+                    postcardStatus.textContent =
+                        data?.errors?.[0]?.message || 'Could not send postcard. Please try emailing directly.';
+                }
+            } catch (_) {
+                postcardStatus.classList.add('is-error');
+                postcardStatus.textContent = 'Network error. Please try emailing reneshasagar@gmail.com directly.';
+            } finally {
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        });
+    }
+
+    // --- 15. Interactive 3D Location MoodSpire (DEL / NCR / GGN / BLR -> Click any key for green smiley) ---
+    const moodStage = document.getElementById('mood-spire-stage');
+    if (moodStage) {
+        mountMoodSpire(moodStage);
+    }
 });

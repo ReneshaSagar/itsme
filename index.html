@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Renesha Sagar | Portfolio</title>
-    <link rel="stylesheet" href="style.css?v=mob3">
+    <link rel="stylesheet" href="style.css?v=mob7">
     <link rel="stylesheet" href="folksite-card.css?v=mob3">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.3/css/all.min.css">
     <script type="importmap">
@@ -339,6 +339,7 @@
                 <li><a href="#experience">Experience</a></li>
                 <li><a href="#featured">Featured</a></li>
                 <li><a href="#certifications">Certifications</a></li>
+                <li><a href="#services">Services</a></li>
                 <li><a href="#skills">Skills</a></li>
                 <li><a href="#contact">Contact</a></li>
                 <li><a href="RENESHA_RESUME.pdf" target="_blank" rel="noopener" class="nav-resume-link">Resume</a></li>
@@ -369,6 +370,10 @@
             <div id="hero-key-anchor" class="hero-key-anchor">
                 <div id="hero-switch-stage" class="hero-switch-stage" aria-label="Explodable 3D Mechanical Keycap"></div>
             </div>
+        </div>
+        <div class="hero-geo-bar" aria-label="Location coordinates">
+            <span class="hero-geo-left">⌖ Delhi NCR, IN</span>
+            <span class="hero-geo-right">LOC: 28.6139° N, 77.2090° E</span>
         </div>
     </section>
 
@@ -1204,8 +1209,15 @@
             <button class="cert-tab-btn" data-tab="cert-tier-3"><i class="fas fa-certificate"></i> Leadership &amp; Prof (Tier 3)</button>
         </div>
 
-        <!-- Tier 1 Content -->
-        <div id="cert-tier-1" class="cert-tab-content tier-1-grid" style="display: grid;">
+        <div class="cert-shard-shell">
+            <button type="button" id="cert-shard-prev" class="carousel-arrow-btn cert-shard-arrow" aria-label="Previous certification"><i class="fas fa-chevron-left"></i></button>
+            <div id="cert-shard-stage" class="cert-shard-stage"></div>
+            <button type="button" id="cert-shard-next" class="carousel-arrow-btn cert-shard-arrow" aria-label="Next certification"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <p class="cert-shard-hint">Drag, click on the center card to read full details</p>
+
+        <!-- Tier 1 Content (Structured data source for ShardCarousel & Flip Modal) -->
+        <div id="cert-tier-1" class="cert-tab-content tier-1-grid" style="display: none;">
             <div class="card cert-card card-link" data-cert-target="cert_india_innovates">
                 <div class="cert-card-body">
                     <h3>1. India Innovates 2026 – National Finalist &amp; Patent Holder</h3>
@@ -1321,12 +1333,109 @@
         </div>
     </section>
 
-    <section id="contact" class="section">
-        <h2>Contact Me</h2>
-        <div class="contact-info">
-            <p><strong>Email:</strong> <a href="mailto:reneshasagar@gmail.com">reneshasagar@gmail.com</a></p>
-            <p><strong>Phone:</strong> +91 98105 56215</p>
-            <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/reneshasagar/" target="_blank">https://www.linkedin.com/in/reneshasagar/</a></p>
+    <section id="contact" class="section contact-section">
+        <div class="contact-grid-3col">
+            <div class="contact-left-col">
+                <h2>Contact Me</h2>
+                <div class="contact-info">
+                    <p><strong>Email:</strong> <a href="mailto:reneshasagar@gmail.com">reneshasagar@gmail.com</a></p>
+                    <p><strong>Phone:</strong> +91 98105 56215</p>
+                    <p><strong>LinkedIn:</strong> <a href="https://www.linkedin.com/in/reneshasagar/" target="_blank">https://www.linkedin.com/in/reneshasagar/</a></p>
+                </div>
+            </div>
+
+            <!-- Transparent center window so the 3D green particle sphere shines right through -->
+            <div class="contact-sphere-window" aria-hidden="true"></div>
+
+            <div class="contact-right-col">
+                <div class="postcard-frame">
+                    <div class="postcard-inner">
+                        <div class="postcard-header">
+                            <h3 class="postcard-title">To Renesha,</h3>
+                            <div class="postcard-stamp" aria-hidden="true">
+                                <span class="stamp-star">✳</span>
+                                <span class="stamp-code">RS</span>
+                            </div>
+                        </div>
+                        <form id="postcard-form" action="https://formspree.io/f/myejozzw" method="POST" class="postcard-form">
+                            <input type="text" name="name" placeholder="Your name" required class="postcard-input" aria-label="Your name" />
+                            <input type="email" name="email" placeholder="Your email" required class="postcard-input" aria-label="Your email" />
+                            <textarea name="message" rows="3" placeholder="Your message" required class="postcard-input postcard-textarea" aria-label="Your message"></textarea>
+                            <p class="postcard-note">Your name, email and message will be saved privately and emailed to me so I can reply.</p>
+                            <button type="submit" class="postcard-submit-btn">Send postcard ↗</button>
+                            <p id="postcard-status" class="postcard-status" role="status" aria-live="polite"></p>
+                        </form>
+                    </div>
+                </div>
+                <div id="contact-esc-dock" class="contact-esc-dock" aria-hidden="true"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="location" class="section location-spire-section">
+        <div class="location-spire-grid">
+            <div class="location-spire-copy">
+                <span class="location-eyebrow">BASED IN</span>
+                <h2>I am based in Delhi(NCR), India</h2>
+                <p class="location-remote-note">Open to online / remote (WFH) work from anywhere — tap any key to turn it into a green smiley.</p>
+                <p id="mood-spire-status" class="location-status-text">Available to work offline across</p>
+                <div class="location-regions-pills">
+                    <span>Delhi</span>
+                    <span>Noida</span>
+                    <span>Gurugram</span>
+                    <span>Bengaluru</span>
+                </div>
+            </div>
+            <div id="mood-spire-stage" class="mood-spire-stage" aria-label="Interactive 3D Location Keycaps"></div>
+        </div>
+    </section>
+
+    <section id="services" class="section services-compact-section">
+        <div class="services-compact-head">
+            <h2>Services</h2>
+            <p class="services-compact-sub">A few areas I've worked on in the past — open to select collaborations beyond these too.</p>
+        </div>
+        <div class="services-compact-grid">
+            <div class="service-mini-card">
+                <h3>AI Systems &amp; Automation</h3>
+                <ul>
+                    <li>LLMs &amp; Agents</li>
+                    <li>LangChain</li>
+                    <li>AI Workflows</li>
+                </ul>
+            </div>
+            <div class="service-mini-card">
+                <h3>Operations &amp; Finance Automation</h3>
+                <ul>
+                    <li>Workflow AI</li>
+                    <li>Finance Tools</li>
+                    <li>n8n / Zapier</li>
+                </ul>
+            </div>
+            <div class="service-mini-card">
+                <h3>Marketing &amp; Creative AI</h3>
+                <ul>
+                    <li>Content AI</li>
+                    <li>Ad Creation</li>
+                    <li>Social Tools</li>
+                </ul>
+            </div>
+            <div class="service-mini-card">
+                <h3>Custom Web Development</h3>
+                <ul>
+                    <li>React / Next.js</li>
+                    <li>Framer</li>
+                    <li>Full-Stack</li>
+                </ul>
+            </div>
+            <div class="service-mini-card">
+                <h3>Video Editing</h3>
+                <ul>
+                    <li>Premiere Pro</li>
+                    <li>After Effects</li>
+                    <li>Reels &amp; Shorts</li>
+                </ul>
+            </div>
         </div>
     </section>
 
@@ -1396,9 +1505,34 @@
         </div>
     </section>
 
+    <button type="button" id="back-to-top-btn" class="back-to-top-btn" aria-label="Back to top" title="Back to top">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
     <footer>
         <p>© 2026 Renesha Sagar. All Rights Reserved.</p>
     </footer>
+
+    <div id="certFlipModal" class="cert-flip-modal" role="dialog" aria-modal="true" aria-hidden="true">
+        <div class="cert-flip-scene">
+            <div id="cert-flip-card" class="cert-flip-card">
+                <div class="cert-flip-face cert-flip-front">
+                    <span class="cert-flip-badge" id="cert-flip-front-badge">TIER 1</span>
+                    <h3 id="cert-flip-front-title"></h3>
+                </div>
+                <div class="cert-flip-face cert-flip-back">
+                    <button type="button" id="cert-flip-close" class="cert-flip-close" aria-label="Close card">&times;</button>
+                    <span class="cert-flip-badge" id="cert-flip-back-badge">TIER 1</span>
+                    <h3 id="cert-flip-back-title" class="detail-modal-title"></h3>
+                    <p id="cert-flip-back-subtitle" class="detail-modal-subtitle"></p>
+                    <div id="cert-flip-back-desc" class="detail-modal-desc"></div>
+                    <div class="cert-flip-actions">
+                        <a href="#" id="cert-flip-view-btn" class="btn btn-primary btn-project card-link" data-cert-target="">View Certificate</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
 
     <div id="certModal" class="modal">
         <div class="modal-content">
@@ -1424,33 +1558,12 @@
     </div>
 
     
-    <script type="module" src="script.js?v=mob4"></script>
+    <script type="module" src="script.js?v=mob8"></script>
     <script src="folksite-card.js" defer></script>
 
-    <!-- Interactive script to handle tab switching dynamically -->
+    <!-- Scroll reveal fallback so sections never stay dimmed or invisible on deep scroll/anchor jumps -->
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            const tabBtns = document.querySelectorAll('.cert-tab-btn');
-            const tabContents = document.querySelectorAll('.cert-tab-content');
-
-            tabBtns.forEach(btn => {
-                btn.addEventListener('click', () => {
-                    tabBtns.forEach(b => b.classList.remove('active'));
-                    btn.classList.add('active');
-
-                    const target = btn.getAttribute('data-tab');
-                    tabContents.forEach(content => {
-                        if (content.id === target) {
-                            content.style.display = 'grid';
-                            content.style.opacity = '1';
-                        } else {
-                            content.style.display = 'none';
-                        }
-                    });
-                });
-            });
-
-            // Scroll reveal fallback so sections never stay dimmed or invisible on deep scroll/anchor jumps
             const revealVisibleSections = () => {
                 document.querySelectorAll('.section').forEach(sec => {
                     const rect = sec.getBoundingClientRect();
