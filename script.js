@@ -4,6 +4,7 @@ import { mountSwitchExplode } from './switch-explode.js';
 import { mountWhirlCarousel } from './whirl-carousel.js';
 import { mountCertCoverflow } from './cert-coverflow.js?v=mob7';
 import { mountMoodSpire } from './mood-spire.js?v=mob8';
+import { openExtensionAnalyticsModal } from './extension-analytics.js?v=mob9';
 
 document.addEventListener('DOMContentLoaded', () => {
     const body = document.body;
@@ -704,6 +705,10 @@ document.addEventListener('DOMContentLoaded', () => {
         const url = certs[targetKey];
         if (url && modal && modalBody) {
             e.preventDefault();
+            if (targetKey === 'analytics_yt' || targetKey === 'analytics_tomato') {
+                openExtensionAnalyticsModal(targetKey, modal, modalBody, url);
+                return;
+            }
             if (url.toLowerCase().endsWith('.pdf')) {
                 modalBody.innerHTML = `<embed src="${url}" type="application/pdf" width="100%" height="620px" />`;
             } else {

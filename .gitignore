@@ -1,0 +1,9 @@
+# Local secrets & Google Cloud service account keys (NEVER commit)
+.secrets/
+.env
+.env.*
+*service-account*.json
+*service_account*.json
+dulcet-helper-*.json
+*.pem
+*.key

@@ -1,0 +1,42 @@
+name: Sync Chrome Web Store Analytics
+
+on:
+  schedule:
+    - cron: '0 */6 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: sync-cws-analytics
+  cancel-in-progress: false
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Fetch Chrome Web Store install metrics
+        env:
+          CWS_SERVICE_ACCOUNT_JSON: ${{ secrets.CWS_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/fetch-extension-analytics.mjs
+
+      - name: Commit updated analytics if changed
+        run: |
+          if git diff --quiet data/extension-analytics.json; then
+            echo "No changes to data/extension-analytics.json"
+          else
+            git config user.name "github-actions[bot]"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git add data/extension-analytics.json
+            git commit -m "chore(analytics): update Chrome Web Store install metrics"
+            git push
+          fi
